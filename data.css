@@ -31,6 +31,8 @@
   font-weight: 650;
 }
 .data-counts { display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin: 0 0 20px; }
+/* Four progress rows populate after local storage has been read. */
+#current-counts { min-block-size:calc(6.4em + 52px) }
 .data-counts dt, .data-counts dd { padding: 6px 0; margin: 0; border-bottom: 1px solid var(--line); }
 .data-counts dd { padding-left: 10px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 .data-hint { margin-top: 12px; font-size: .88rem; color: var(--muted); }
