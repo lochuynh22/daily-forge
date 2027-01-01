@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  --ink:#122b29;
+  --paper:#f6f5ed;
+  --surface:#fffef9;
+  --field:#fbfcf6;
+  --muted:#4e6259;
+  --panel:#eeefe4;
+  --tint:#f0f5e5;
+  --selected:#deebce;
+  --line:#ced2c6;
+  --field-line:#839484;
+  --green:#216953;
+  --button-ink:white;
+  --masthead:#122b29;
+  --lime:#d4f783;
+  --focus:#b15a19;
+  --serif:Cambria,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink:#e9eee5;
+    --paper:#101b18;
+    --surface:#192923;
+    --field:#13221c;
+    --muted:#b9c8bd;
+    --panel:#21332a;
+    --tint:#23392c;
+    --selected:#304b35;
+    --line:#45584c;
+    --field-line:#829588;
+    --green:#9ddcaf;
+    --button-ink:#132a1d;
+    --masthead:#0c1713;
+    --focus:#ffd69e;
+  }
+}

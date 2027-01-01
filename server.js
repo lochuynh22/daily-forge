@@ -1,12 +1,9 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { publicFiles } from './public-files.js';
 
-const files = new Set([
-  'index.html', 'style.css', 'app.js', 'plan.js', 'progress.js', 'java.js', 'algo.js', 'fullstack.js',
-  'quiz.html', 'quiz.css', 'quiz.js', 'cards.js', 'quiz-engine.js', 'notebook.js',
-  'data.html', 'data.js', 'data.css', 'backup.js'
-]);
+const files = new Set(publicFiles);
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
 async function serve(req, res) {
   const pathname = (req.url || '/').split('?')[0];

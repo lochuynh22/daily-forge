@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { chromium } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 import { studyServer } from '../server.js';
 
 const server = studyServer();
@@ -20,7 +20,10 @@ await once(server, 'listening');
 let browser;
 try {
   const base = 'http://127.0.0.1:' + server.address().port;
-  browser = await chromium.launch();
+  const engine = process.argv[2] || 'chromium';
+  const browserType = {chromium, firefox, webkit}[engine];
+  assert.ok(browserType, 'Supported engines: chromium, firefox, webkit');
+  browser = await browserType.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -104,6 +107,16 @@ try {
   await field('stop').click();
   await field('welcome').waitFor();
   assert.equal(await field('seen').innerText(), '3');
+  await field('journal').waitFor();
+  assert.equal(await field('week-strip').locator('li').count(), 7);
+  await field('search-records').fill('toi bo sung');
+  assert.equal(await field('record-list').locator('details').count(), 1);
+  await field('record-list').locator('summary').click();
+  await field('record-list').getByRole('button', {name:'Thử trả lời lại'}).click();
+  assert.ok(await field('journal').isHidden());
+  assert.equal(await field('model').textContent(), '');
+  page.once('dialog', dialog => dialog.accept());
+  await field('stop').click();
 
   await page.goto(base + '/data.html');
   const downloading = page.waitForEvent('download');
@@ -123,6 +136,20 @@ try {
   assert.equal(await secondTab.locator('#seen').innerText(), '3');
   await fresh.locator('#undo').click();
   assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+0/);
+  await secondTab.waitForFunction(() => document.getElementById('seen').textContent === '0');
+  await fresh.locator('#offline-save').click();
+  await fresh.getByRole('button', {name:'Cập nhật bộ bài ngoại tuyến'}).waitFor();
+  await freshContext.setOffline(true);
+  await secondTab.goto(base + '/');
+  await secondTab.locator('#note').fill('Ghi chú khi không có mạng');
+  await secondTab.reload();
+  assert.equal(await secondTab.locator('#note').inputValue(), 'Ghi chú khi không có mạng');
+  await secondTab.getByRole('link', {name:'Quiz phỏng vấn'}).click();
+  await secondTab.locator('#start').click();
+  await secondTab.locator('#draft').fill('Tôi đang luyện ngoại tuyến.');
+  await secondTab.locator('#submit').click();
+  assert.ok(await secondTab.locator('#model').innerText());
+  await freshContext.setOffline(false);
   await fresh.context().close();
 
   for (const width of [320, 390, 768, 1280]) {
@@ -133,7 +160,13 @@ try {
     }
   }
   assert.deepEqual(errors, []);
-  console.log('Browser checks passed: lesson, quiz, drafts, review, export, accessibility and responsive layouts.');
+  await page.emulateMedia({colorScheme:'dark'});
+  for (const path of ['/', '/quiz.html', '/data.html']) {
+    await page.goto(base + path);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark');
+    await checkAccessibility(page);
+  }
+  console.log(engine + ' checks passed: lessons, interviews, spaced reviews, accessibility, backups and offline practice.');
 } finally {
   await browser?.close();
   server.close();

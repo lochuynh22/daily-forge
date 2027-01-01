@@ -1,6 +1,7 @@
 import { cards } from './cards.js';
 import { createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer } from './quiz-engine.js';
 import { buildNotebook } from './notebook.js';
+import { interviewJournal } from './journal.js';
 
 const el = id => document.getElementById(id);
 const key = 'daily-forge-quiz-v1';
@@ -8,6 +9,7 @@ const settingsKey = 'daily-forge-quiz-settings-v1';
 const topics = { java: 'Java backend', micro: 'Microservices' };
 const byId = new Map(cards.map(card => [card.id, card]));
 let state = normalizeQuiz(null, cards);
+const renderJournal = interviewJournal(cards, () => state.records, begin);
 try {
   state = normalizeQuiz(JSON.parse(localStorage.getItem(key)), cards);
   const saved = JSON.parse(localStorage.getItem(settingsKey));
@@ -52,6 +54,7 @@ function render(focus = false) {
   el('again').textContent = entries.filter(record => record.rating === 'again').length;
   el('export').hidden = !entries.length;
   const active = Boolean(round && round.index < round.ids.length);
+  renderJournal(active);
   updateSettings(active);
   el('welcome').hidden = Boolean(round);
   el('session').hidden = !active;
@@ -169,4 +172,17 @@ el('stop').onclick = () => {
   persist();
   render(true);
 };
+function refreshQuiz() {
+  try {
+    state = normalizeQuiz(JSON.parse(localStorage.getItem(key)), cards);
+    render();
+    el('storage-status').textContent = 'Đã cập nhật tiến độ từ bộ nhớ của trình duyệt.';
+  } catch {
+    el('storage-status').textContent = 'Không đọc được thay đổi từ thẻ khác.';
+  }
+}
+window.addEventListener('storage', event => {
+  if (event.key === key || event.key === null) refreshQuiz();
+});
+window.addEventListener('pageshow', event => { if (event.persisted) refreshQuiz(); });
 render();

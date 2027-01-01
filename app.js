@@ -14,11 +14,14 @@ let active = findHash() || nextLesson(days, progress);
 const visibleDays = () => days.filter(day => !el('track').value || day.track === el('track').value);
 
 function save(change) {
-  progress[active.id] = { ...progress[active.id], ...change };
   try {
+    const latest = localStorage.getItem(storageKey);
+    if (latest) progress = normalizeProgress(JSON.parse(latest));
+    progress[active.id] = { ...progress[active.id], ...change };
     localStorage.setItem(storageKey, JSON.stringify(progress));
     storageMessage = 'Đã lưu trên trình duyệt này.';
   } catch {
+    progress[active.id] = { ...progress[active.id], ...change };
     storageMessage = 'Trình duyệt không thể lưu. Hãy sao chép ghi chú trước khi đóng trang.';
   }
   el('save').textContent = storageMessage;
@@ -32,14 +35,14 @@ function choose(day, focus = true) {
 }
 
 function lessonButton(day) {
-    const button = document.createElement('button');
-    const number = document.createElement('span');
-    number.className = 'num';
-    number.textContent = String(day.number).padStart(2, '0') + (progress[day.id]?.done ? ' ✓' : '');
-    button.append(number, document.createTextNode(day.title));
-    if (day === active) button.setAttribute('aria-current', 'step');
-    button.onclick = () => choose(day);
-    return button;
+  const button = document.createElement('button');
+  const number = document.createElement('span');
+  number.className = 'num';
+  number.textContent = String(day.number).padStart(2, '0') + (progress[day.id]?.done ? ' ✓' : '');
+  button.append(number, document.createTextNode(day.title));
+  if (day === active) button.setAttribute('aria-current', 'step');
+  button.onclick = () => choose(day);
+  return button;
 }
 
 function renderSchedule(visible) {
@@ -117,4 +120,16 @@ window.addEventListener('hashchange', () => {
   el('track').value = '';
   choose(findHash() || nextLesson(days, progress));
 });
+function refreshProgress() {
+  try {
+    progress = normalizeProgress(JSON.parse(localStorage.getItem(storageKey)));
+    render();
+  } catch {
+    el('save').textContent = 'Không đọc được thay đổi từ thẻ khác.';
+  }
+}
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) refreshProgress();
+});
+window.addEventListener('pageshow', event => { if (event.persisted) refreshProgress(); });
 render();

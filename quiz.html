@@ -78,6 +78,17 @@
       <div id="summary" class="quiz-summary" hidden><div class="quiz-meta">KẾT QUẢ PHIÊN</div><h2>Đã hoàn thành phiên luyện.</h2><p id="result"></p><ul id="results"></ul><button id="review" class="secondary">Luyện lại câu còn vướng</button></div>
     </article>
   </div>
+  <section id="journal" class="journal" hidden aria-labelledby="journal-title">
+    <div class="journal-head"><div><div class="quiz-meta">ÔN TẬP CÁ NHÂN</div><h2 id="journal-title">Sổ phỏng vấn</h2></div>
+      <button id="due-now" class="secondary" hidden>Ôn câu đến hạn hôm nay</button>
+    </div>
+    <h3>Lịch ôn 7 ngày tới</h3>
+    <ol class="week-strip" id="week-strip"></ol>
+    <label for="search-records">Tìm trong các câu đã luyện</label>
+    <input id="search-records" type="search" placeholder="Tên tình huống hoặc nội dung bạn đã viết">
+    <p id="found" role="status"></p>
+    <div id="record-list"></div>
+  </section>
 </main>
 <footer class="study-footer"><a href="./data.html">Sao lưu và khôi phục tiến độ</a></footer>
 <script type="module" src="./quiz.js"></script>

@@ -45,7 +45,14 @@
       <p id="data-status" role="status" tabindex="-1"></p>
       <button type="button" class="secondary" id="undo" hidden>Hoàn tác lần khôi phục</button>
     </div>
+    <section class="data-panel offline-panel" aria-labelledby="offline-heading">
+      <h2 id="offline-heading">Học ngoại tuyến</h2>
+      <p>Lưu 42 buổi học và phòng phỏng vấn trên thiết bị này. Sau khi tải xong, bạn có thể mở lại web và luyện tập khi mất mạng. Bài tập trên LeetCode cần kết nối riêng.</p>
+      <button type="button" id="offline-save">Tải để học ngoại tuyến</button>
+      <p id="offline-status" role="status"></p>
+    </section>
   </main>
   <script type="module" src="./data.js"></script>
+  <script type="module" src="./offline.js"></script>
 </body>
 </html>

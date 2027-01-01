@@ -22,8 +22,14 @@ Chọn **Chỉ ôn câu còn vướng** để làm lại ngay. Chế độ **Ôn
 
 Mỗi tình huống có thêm một câu hỏi đào sâu. Bạn có thể thử trả lời câu này sau khi chốt câu chính. Trang [Sao lưu tiến độ](https://lochuynh22.github.io/daily-forge/data.html) cho phép tải toàn bộ tiến độ bài học và quiz, kể cả phiên đang viết, rồi khôi phục trên trình duyệt khác. Khi nhập tệp, trang hiển thị số liệu để bạn kiểm tra và cho phép hoàn tác trong cùng trang.
 
-## Chạy trên máy và kiểm thử
+## Học ngoại tuyến và ôn bài cũ
+
+Trên trang sao lưu, chọn **Tải để học ngoại tuyến** trước khi mất mạng. Khi trình duyệt báo đã lưu, lộ trình và quiz có thể mở lại trên cùng thiết bị. Các liên kết LeetCode vẫn cần mạng. Trong phòng phỏng vấn, **Sổ phỏng vấn** hiển thị lịch ôn bảy ngày, hỗ trợ tìm câu đã làm bằng tiếng Việt có dấu hoặc không dấu và bắt đầu luyện lại từng câu.
+
+## Môi trường trên máy
 
 Cần Node.js 20 trở lên. Chạy `npm start` rồi mở [localhost:4173](http://localhost:4173). Chạy `npm test` để kiểm tra cấu trúc lộ trình và cách khôi phục tiến độ.
 
 Để kiểm thử tương tác trên Chromium, chạy `npm ci`, `npx playwright-core install chromium` rồi `npm run test:browser`. Bộ kiểm thử khởi động máy chủ cục bộ trên một cổng trống và kiểm tra bố cục từ 320 đến 1280 px.
+
+Có thể chạy cùng kịch bản trên Firefox hoặc WebKit sau khi cài trình duyệt tương ứng bằng Playwright. Ví dụ, chạy `npx playwright-core install firefox` rồi `npm run test:browser -- firefox`. Giao diện tự chọn bảng màu sáng hoặc tối theo thiết bị.
