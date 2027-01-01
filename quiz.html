@@ -7,6 +7,9 @@
   <title>Quiz phỏng vấn · Daily Forge</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./quiz.css">
+  <link rel="modulepreload" href="./cards.js">
+  <link rel="modulepreload" href="./quiz-engine.js">
+  <link rel="modulepreload" href="./practice-timer.js">
 </head>
 <body class="quiz-page">
 <a class="skip-link" href="#quiz-card">Đến phần luyện trả lời</a>
@@ -29,6 +32,7 @@
     <aside class="quiz-controls">
       <h2 id="settings-title">Thiết lập phiên</h2>
       <form id="settings">
+        <fieldset id="quiz-filters" disabled>
         <label for="track">Chủ đề</label>
         <select id="track"><option value="all">Cả hai chủ đề</option><option value="java">Java backend</option><option value="micro">Microservices</option></select>
         <label for="mode">Cách luyện</label>
@@ -37,9 +41,11 @@
         <select id="difficulty"><option value="all">Mọi cấp độ</option><option>Nền tảng</option><option>Chuyên sâu</option></select>
         <label for="size">Số câu mỗi phiên</label>
         <select id="size"><option value="3">3 câu</option><option value="5" selected>5 câu</option><option value="10">10 câu</option></select>
-        <button id="start">Bắt đầu luyện →</button>
+        <button id="start" disabled>Bắt đầu luyện →</button>
+        </fieldset>
       </form>
-      <p id="pool" aria-live="polite"></p>
+      <p id="pool" aria-live="polite">Đang mở bộ câu hỏi…</p>
+      <noscript>Bật JavaScript trong trình duyệt để làm quiz.</noscript>
       <button type="button" id="stop" class="secondary" hidden>Kết thúc phiên sớm</button>
       <button type="button" id="export" class="secondary" hidden>Tải sổ ôn tập (.md)</button>
       <p id="storage-status" role="status"></p>

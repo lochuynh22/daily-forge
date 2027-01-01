@@ -120,3 +120,5 @@ el('undo').onclick = () => {
 };
 window.addEventListener('storage', refresh);
 refresh();
+el('download').disabled = false;
+el('backup-file').disabled = false;

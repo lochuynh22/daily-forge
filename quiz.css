@@ -82,6 +82,7 @@
 .quiz-controls h2 { margin: 0 0 18px; font-size: 1.28rem; letter-spacing: -.025em; }
 .quiz-controls label { margin: 14px 0 5px; font-size: .89rem; }
 .quiz-controls select { min-height: 44px; }
+#quiz-filters { padding:0; border:0; margin:0; min-width:0 }
 .quiz-controls #start { width: 100%; margin-top: 18px; }
 .quiz-controls p, .quiz-controls small { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .quiz-card {

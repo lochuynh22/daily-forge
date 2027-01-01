@@ -22,14 +22,14 @@
       <section class="data-panel">
         <h2>Dữ liệu trên máy này</h2>
         <dl class="data-counts" id="current-counts"></dl>
-        <button type="button" id="download">Tải bản sao JSON ↓</button>
+        <button type="button" id="download" disabled>Tải bản sao JSON ↓</button>
         <p class="data-hint">Tệp chứa cả nội dung bạn đã viết. Hãy lưu ở nơi riêng tư.</p>
       </section>
       <section class="data-panel">
         <h2>Khôi phục từ tệp</h2>
         <p>Chọn bản sao Daily Forge để xem trước nội dung. Bạn sẽ xác nhận trước khi thay tiến độ trên máy này.</p>
         <label for="backup-file">Tệp sao lưu JSON</label>
-        <input type="file" id="backup-file" accept=".json,application/json">
+        <input type="file" id="backup-file" accept=".json,application/json" disabled>
         <div class="data-preview" id="preview" hidden>
           <h3 tabindex="-1" id="preview-heading">Dữ liệu trong bản sao</h3>
           <p id="file-name"></p>
@@ -48,7 +48,7 @@
     <section class="data-panel offline-panel" aria-labelledby="offline-heading">
       <h2 id="offline-heading">Học ngoại tuyến</h2>
       <p>Lưu 42 buổi học và phòng phỏng vấn trên thiết bị này. Sau khi tải xong, bạn có thể mở lại web và luyện tập khi mất mạng. Bài tập trên LeetCode cần kết nối riêng.</p>
-      <button type="button" id="offline-save">Tải để học ngoại tuyến</button>
+      <button type="button" id="offline-save" disabled>Tải để học ngoại tuyến</button>
       <p id="offline-status" role="status"></p>
     </section>
   </main>

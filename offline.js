@@ -57,6 +57,7 @@ async function install() {
 
 if (supported) {
   button.onclick = install;
+  button.disabled = false;
   try {
     const registration = await navigator.serviceWorker.getRegistration(pageScope);
     if (registration?.active?.scriptURL === workerURL && await caches.has('daily-forge-offline:' + pageScope)) installed();

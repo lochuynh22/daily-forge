@@ -133,3 +133,5 @@ window.addEventListener('storage', event => {
 });
 window.addEventListener('pageshow', event => { if (event.persisted) refreshProgress(); });
 render();
+el('lesson').inert = false;
+el('lesson').setAttribute('aria-busy', 'false');

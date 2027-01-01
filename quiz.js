@@ -160,3 +160,4 @@ window.addEventListener('storage', event => {
 });
 window.addEventListener('pageshow', event => { if (event.persisted) refreshQuiz(); });
 render();
+el('quiz-filters').disabled = false;

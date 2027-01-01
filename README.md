@@ -37,3 +37,5 @@ Cần Node.js 20 trở lên. Chạy `npm start` rồi mở [localhost:4173](http
 Để kiểm thử tương tác trên Chromium, chạy `npm ci`, `npx playwright-core install chromium` rồi `npm run test:browser`. Bộ kiểm thử khởi động máy chủ cục bộ trên một cổng trống và kiểm tra bố cục từ 320 đến 1280 px.
 
 Có thể chạy cùng kịch bản trên Firefox hoặc WebKit sau khi cài trình duyệt tương ứng bằng Playwright. Ví dụ, chạy `npx playwright-core install firefox` rồi `npm run test:browser -- firefox`. Giao diện tự chọn bảng màu sáng hoặc tối theo thiết bị.
+
+Dùng `npm run test:browser -- chromium --live` sau khi GitHub Pages triển khai để kiểm tra trên địa chỉ thật. Kịch bản tạo ngữ cảnh trình duyệt riêng cho dữ liệu thử nghiệm.

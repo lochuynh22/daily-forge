@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { studyServer } from '../server.js';
 
-const server = studyServer();
+const live = process.argv.includes('--live');
+const server = live ? null : studyServer();
 const require = createRequire(import.meta.url);
 async function checkAccessibility(page) {
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
@@ -15,12 +16,14 @@ async function checkAccessibility(page) {
   });
   assert.deepEqual(issues, [], 'Accessibility issues: ' + JSON.stringify(issues));
 }
-server.listen(0, '127.0.0.1');
-await once(server, 'listening');
+if (server) {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+}
 let browser;
 try {
-  const base = 'http://127.0.0.1:' + server.address().port;
-  const engine = process.argv[2] || 'chromium';
+  const base = live ? 'https://lochuynh22.github.io/daily-forge' : 'http://127.0.0.1:' + server.address().port;
+  const engine = process.argv.slice(2).find(arg => arg !== '--live') || 'chromium';
   const browserType = {chromium, firefox, webkit}[engine];
   assert.ok(browserType, 'Supported engines: chromium, firefox, webkit');
   browser = await browserType.launch();
@@ -28,7 +31,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const field = id => page.locator('#' + id);
-  await page.goto(base);
+  await page.goto(base + '/');
   await field('title').waitFor();
   await field('reply').fill('Một câu trả lời độc lập.');
   await field('reveal').click();
@@ -194,5 +197,5 @@ try {
   console.log(engine + ' checks passed: lessons, interviews, spaced reviews, accessibility, backups and offline practice.');
 } finally {
   await browser?.close();
-  server.close();
+  server?.close();
 }
