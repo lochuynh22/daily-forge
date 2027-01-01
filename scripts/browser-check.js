@@ -61,6 +61,13 @@ try {
       await page.reload();
       await field('feedback').waitFor();
       assert.equal(await field('draft').getAttribute('readonly'), '');
+      await field('deeper').locator('summary').click();
+      assert.ok(await field('extra-submit').isDisabled());
+      await field('extra-draft').fill('Tôi sẽ đo lại khi thử ở tải cao.');
+      await field('extra-submit').click();
+      await page.reload();
+      await field('extra-model').waitFor();
+      assert.ok(await field('extra-model').innerText());
       await checkAccessibility(page);
     }
     await field(i === 0 ? 'retry' : 'master').click();
@@ -98,9 +105,29 @@ try {
   await field('welcome').waitFor();
   assert.equal(await field('seen').innerText(), '3');
 
+  await page.goto(base + '/data.html');
+  const downloading = page.waitForEvent('download');
+  await field('download').click();
+  const backup = await (await downloading).path();
+  const freshContext = await browser.newContext();
+  const fresh = await freshContext.newPage();
+  await fresh.goto(base + '/data.html');
+  await fresh.locator('#backup-file').setInputFiles(backup);
+  await fresh.locator('#preview').waitFor();
+  assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+0/);
+  await fresh.locator('#restore').click();
+  assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+3/);
+  await checkAccessibility(fresh);
+  const secondTab = await fresh.context().newPage();
+  await secondTab.goto(base + '/quiz.html');
+  assert.equal(await secondTab.locator('#seen').innerText(), '3');
+  await fresh.locator('#undo').click();
+  assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+0/);
+  await fresh.context().close();
+
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/', '/quiz.html']) {
+    for (const path of ['/', '/quiz.html', '/data.html']) {
       await page.goto(base + path);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width + ' on ' + path);
     }

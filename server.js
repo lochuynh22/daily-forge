@@ -4,7 +4,8 @@ import { pathToFileURL } from 'node:url';
 
 const files = new Set([
   'index.html', 'style.css', 'app.js', 'plan.js', 'progress.js', 'java.js', 'algo.js', 'fullstack.js',
-  'quiz.html', 'quiz.css', 'quiz.js', 'cards.js', 'quiz-engine.js', 'notebook.js'
+  'quiz.html', 'quiz.css', 'quiz.js', 'cards.js', 'quiz-engine.js', 'notebook.js',
+  'data.html', 'data.js', 'data.css', 'backup.js'
 ]);
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
 async function serve(req, res) {

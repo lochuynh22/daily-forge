@@ -62,6 +62,16 @@
           <h3 id="feedback-title" tabindex="-1">Đáp án tham khảo</h3>
           <p id="model"></p><h3>Các ý để tự đối chiếu</h3><ul id="criteria"></ul>
           <details id="previous" hidden><summary>So với lần trả lời trước</summary><p id="old-answer"></p></details>
+          <details id="deeper">
+            <summary>Luyện thêm câu hỏi đào sâu</summary>
+            <p id="extra-prompt"></p>
+            <form id="extra-form">
+              <label for="extra-draft">Câu trả lời đào sâu</label>
+              <textarea id="extra-draft" rows="3"></textarea>
+              <button id="extra-submit" class="secondary" disabled>Đối chiếu câu đào sâu</button>
+            </form>
+            <p id="extra-model" tabindex="-1" hidden></p>
+          </details>
           <div class="quiz-rating"><button id="retry" class="secondary">Cần ôn lại</button><button id="master">Đã nắm vững</button></div>
         </section>
       </div>
@@ -69,5 +79,6 @@
     </article>
   </div>
 </main>
+<footer class="study-footer"><a href="./data.html">Sao lưu và khôi phục tiến độ</a></footer>
 <script type="module" src="./quiz.js"></script>
 </body></html>

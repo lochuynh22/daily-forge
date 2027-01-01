@@ -69,6 +69,15 @@ function render(focus = false) {
   el('previous').hidden = !previous;
   el('previous').open = false;
   el('old-answer').textContent = previous || '';
+  const extra = revealed ? round.followup : null;
+  el('deeper').open = Boolean(extra?.draft);
+  el('extra-prompt').textContent = revealed ? card.followup : '';
+  el('extra-draft').value = extra?.draft || '';
+  el('extra-draft').readOnly = Boolean(extra?.submitted);
+  el('extra-submit').disabled = !extra?.draft.trim();
+  el('extra-submit').hidden = Boolean(extra?.submitted);
+  el('extra-model').hidden = !extra?.submitted;
+  el('extra-model').textContent = extra?.submitted ? card.followupAnswer : '';
   if (active) {
     el('position').textContent = 'CÂU ' + (round.index + 1) + ' / ' + round.ids.length;
     el('round-progress').max = round.ids.length;
@@ -121,6 +130,21 @@ el('answer-form').onsubmit = event => {
   state = submitAnswer(state);
   persist();
   render(true);
+};
+el('extra-draft').oninput = event => {
+  if (!state.round?.submitted || state.round.followup?.submitted) return;
+  state.round.followup = {draft:event.target.value, submitted:false};
+  el('extra-submit').disabled = !event.target.value.trim();
+  persist();
+};
+el('extra-form').onsubmit = event => {
+  event.preventDefault();
+  const extra = state.round?.followup;
+  if (!state.round?.submitted || !extra?.draft.trim() || extra.submitted) return;
+  extra.submitted = true;
+  persist();
+  render();
+  el('extra-model').focus();
 };
 for (const [id, rating] of [['retry', 'again'], ['master', 'known']]) {
   el(id).onclick = () => {

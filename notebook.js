@@ -11,6 +11,11 @@ export function buildNotebook(cards, records) {
         ...record.answer.split(/\r?\n/).map(line => '> ' + line), '',
         '**Đáp án tham khảo**', '', card.answer, '',
         ...card.criteria.map(item => '- ' + item), '');
+      if (record.followup?.draft) {
+        lines.push('**Câu hỏi đào sâu**', '', card.followup, '',
+          ...record.followup.draft.split(/\r?\n/).map(line => '> ' + line), '');
+        if (record.followup.submitted) lines.push(card.followupAnswer, '');
+      }
     }
   }
   return lines.join('\n');

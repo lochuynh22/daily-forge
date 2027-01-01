@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b29">
+  <title>Sao lưu tiến độ · Daily Forge</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./quiz.css">
+  <link rel="stylesheet" href="./data.css">
+</head>
+<body>
+  <a class="skip-link" href="#backup">Đến phần sao lưu</a>
+  <header>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> Daily Forge</a>
+    <nav class="site-nav" aria-label="Điều hướng chính"><a href="./">Lộ trình</a><a href="./quiz.html">Quiz phỏng vấn</a></nav>
+  </header>
+  <main class="data-main" id="backup" tabindex="-1">
+    <h1>Sao lưu tiến độ<span>.</span></h1>
+    <p class="data-lead">Mang ghi chú, câu trả lời và phiên luyện đang làm sang thiết bị khác bằng một tệp JSON.</p>
+    <div class="data-grid">
+      <section class="data-panel">
+        <h2>Dữ liệu trên máy này</h2>
+        <dl class="data-counts" id="current-counts"></dl>
+        <button type="button" id="download">Tải bản sao JSON ↓</button>
+        <p class="data-hint">Tệp chứa cả nội dung bạn đã viết. Hãy lưu ở nơi riêng tư.</p>
+      </section>
+      <section class="data-panel">
+        <h2>Khôi phục từ tệp</h2>
+        <p>Chọn bản sao Daily Forge để xem trước nội dung. Bạn sẽ xác nhận trước khi thay tiến độ trên máy này.</p>
+        <label for="backup-file">Tệp sao lưu JSON</label>
+        <input type="file" id="backup-file" accept=".json,application/json">
+        <div class="data-preview" id="preview" hidden>
+          <h3 tabindex="-1" id="preview-heading">Dữ liệu trong bản sao</h3>
+          <p id="file-name"></p>
+          <dl class="data-counts" id="preview-counts"></dl>
+          <div class="data-actions">
+            <button type="button" id="restore">Xác nhận khôi phục</button>
+            <button type="button" class="secondary" id="cancel-preview">Hủy</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="data-result">
+      <p id="data-status" role="status" tabindex="-1"></p>
+      <button type="button" class="secondary" id="undo" hidden>Hoàn tác lần khôi phục</button>
+    </div>
+  </main>
+  <script type="module" src="./data.js"></script>
+</body>
+</html>

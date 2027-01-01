@@ -136,6 +136,9 @@
 .quiz-feedback ul, .quiz-summary ul { padding-left: 1.25em; }
 .quiz-feedback li + li, .quiz-summary li + li { margin-top: 8px; }
 .quiz-feedback li::marker { color: var(--green); }
+#deeper { border-top:1px solid #c4d4ac; padding-top:12px }
+#deeper textarea { min-height:6rem }
+#extra-model { margin-top:12px; border-left:3px solid var(--green); padding-left:12px }
 .quiz-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .quiz-rating h3, .quiz-rating p { flex-basis: 100%; }
 .quiz-rating button:first-of-type {

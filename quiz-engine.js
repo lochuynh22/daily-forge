@@ -2,6 +2,11 @@ function isRating(value) {
   return value === 'again' || value === 'known';
 }
 
+function restoreFollowup(source) {
+  if (typeof source?.draft !== 'string' || !source.draft.trim()) return undefined;
+  return { draft: source.draft, submitted: source.submitted === true };
+}
+
 function shuffle(ids, random) {
   for (let i = ids.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -59,6 +64,8 @@ export function normalizeQuiz(raw, cards) {
         records[id].dueDay = entry.dueDay;
         records[id].interval = intervals.includes(entry.interval) ? entry.interval : 1;
       }
+      const followup = restoreFollowup(entry.followup);
+      if (followup) records[id].followup = followup;
     }
   }
 
@@ -71,11 +78,13 @@ export function normalizeQuiz(raw, cards) {
     return { records, round: null };
   }
   const draft = round.index < round.ids.length && typeof round.draft === 'string' ? round.draft : '';
+  const submitted = round.submitted === true && draft.trim().length > 0;
+  const followup = submitted && restoreFollowup(round.followup);
   return {
     records,
     round: {
       ids: [...round.ids], index: round.index, draft,
-      submitted: round.submitted === true && draft.trim().length > 0
+      submitted, ...(followup ? { followup } : {})
     }
   };
 }
@@ -98,8 +107,11 @@ export function rateAnswer(state, rating, today = calendarDay()) {
     interval = today < last.dueDay ? last.interval : intervals[Math.min(intervals.indexOf(last.interval) + 1, intervals.length - 1)];
   }
   const dueDay = rating === 'known' && last?.rating === 'known' && today < last.dueDay ? last.dueDay : today + interval;
+  const record = { rating, attempts, answer: round.draft.trim(), interval, dueDay };
+  const followup = restoreFollowup(round.followup);
+  if (followup) record.followup = followup;
   return {
-    records: { ...records, [id]: { rating, attempts, answer: round.draft.trim(), interval, dueDay } },
+    records: { ...records, [id]: record },
     round: { ids: round.ids, index: round.index + 1, draft: '', submitted: false }
   };
 }

@@ -1,6 +1,8 @@
 export const cards = [
   {
     id: 'java-map-key', track: 'java', level: 'Nền tảng',
+    followup: 'Nếu vẫn dùng email làm khóa nhưng nhiều luồng cập nhật map, đổi sang ConcurrentHashMap có giải quyết được hiện tượng mất khóa không?',
+    followupAnswer: 'ConcurrentHashMap điều phối truy cập đồng thời vào bảng. Khóa vẫn phải giữ ổn định các trường tham gia equals và hashCode trong suốt thời gian nằm trong bảng. Nếu cần tra theo email thay đổi được, tôi coi đổi email là thao tác cập nhật chỉ mục với quy tắc nhất quán riêng.',
     title: 'Chiếc khóa biến mất trong HashMap',
     prompt: 'Một đối tượng Customer có equals và hashCode dựa trên email. Sau khi đổi email cho khách, map.get(customer) đôi khi trả null dù dùng lại chính đối tượng đã put. Bạn giải thích và sửa mô hình khóa thế nào?',
     answer: 'HashMap lưu mục vào vùng được xác định từ giá trị băm lúc put. Sau khi email đổi, get có thể tìm ở vùng khác. Tôi sẽ dùng một ID bất biến làm khóa và để email trong giá trị. Tôi viết test cập nhật email rồi tra theo ID, cùng một test hai đối tượng khóa bằng nhau phải có cùng hashCode.',
@@ -8,6 +10,8 @@ export const cards = [
   },
   {
     id: 'java-money', track: 'java', level: 'Nền tảng',
+    followup: 'Một phiếu giảm giá 10.000 đồng được chia đều cho ba dòng hàng. Làm sao các dòng cộng lại vẫn đúng 10.000 đồng?',
+    followupAnswer: 'Tôi tính theo đơn vị đồng, phân 3.333 đồng cho mỗi dòng rồi gán 1 đồng dư theo quy tắc ổn định, chẳng hạn cho dòng đầu tiên theo ID. Test xác nhận tổng đúng và thứ tự đầu vào thay đổi vẫn cho cùng kết quả phân bổ.',
     title: 'Đối soát hai số tiền bằng nhau',
     prompt: 'Ứng dụng dùng BigDecimal. Nhà cung cấp gửi “10.0”, kế toán lưu “10.00”. Mã dùng equals để đối soát cùng loại tiền và báo lệch. Bạn sửa phép so sánh và quy ước làm tròn ở đâu?',
     answer: 'BigDecimal.equals xét cả giá trị lẫn scale, còn compareTo trả 0 khi hai giá trị số bằng nhau. Tôi xác nhận đơn vị tiền trước khi so bằng compareTo. Tôi tạo BigDecimal từ chuỗi thập phân và áp dụng scale, quy tắc làm tròn tại bước nghiệp vụ đã thống nhất, chẳng hạn khi chốt từng dòng hóa đơn. Tôi kiểm tra cả trường hợp làm tròn từng dòng khác với làm tròn tổng.',
@@ -15,6 +19,8 @@ export const cards = [
   },
   {
     id: 'java-singleton', track: 'java', level: 'Nền tảng',
+    followup: 'Nếu chỉ thêm synchronized cho hàm gán và hàm tính phí riêng lẻ thì hai request còn có thể trộn dữ liệu không?',
+    followupAnswer: 'Có. Sau khi A nhả khóa ở hàm gán, B có thể gán giỏ của B trước khi A vào hàm tính. Khóa trên từng lời gọi không bao trọn chuỗi thao tác. Tôi truyền giỏ trực tiếp vào hàm tính để loại bỏ sự phụ thuộc giữa hai lời gọi.',
     title: 'Hai yêu cầu dùng nhầm giỏ hàng',
     prompt: 'Một Spring service mặc định có trường currentCart. Controller gán trường này ở đầu mỗi request rồi service tính phí vận chuyển. Khi có tải đồng thời, khách đôi lúc thấy phí của người khác. Bạn đổi thiết kế và kiểm tra ra sao?',
     answer: 'Một singleton service được nhiều luồng gọi chung. Request thứ hai có thể ghi đè currentCart lúc request đầu còn xử lý. Tôi truyền dữ liệu giỏ hàng qua tham số và giữ các biến trung gian trong lời gọi. Test đồng thời dùng hai giỏ có kết quả khác nhau, điều khiển thời điểm hai luồng gặp nhau bằng latch để kiểm tra tính độc lập.',
@@ -22,6 +28,8 @@ export const cards = [
   },
   {
     id: 'java-rest-validation', track: 'java', level: 'Nền tảng',
+    followup: 'Có đúng một sản phẩm còn lại và hai giao dịch cùng đặt một chiếc. Cho ví dụ một câu lệnh DB để chỉ một yêu cầu thành công.',
+    followupAnswer: 'Tôi cập nhật có điều kiện theo ý tưởng UPDATE stock SET available = available - 1 WHERE product_id = ? AND available >= 1. Một dòng được cập nhật nghĩa là giữ được hàng. Tôi ghi đơn trong cùng giao dịch và trả lỗi nghiệp vụ nếu không có dòng nào được cập nhật.',
     title: 'Lỗi nhập liệu hay xung đột đơn hàng?',
     prompt: 'POST /orders nhận quantity bằng 0, hoặc quantity hợp lệ nhưng tồn kho vừa hết. Frontend cần hiển thị nguyên nhân cụ thể. Bạn đặt kiểm tra ở đâu và thiết kế phản hồi thế nào?',
     answer: 'Tôi kiểm tra ràng buộc đầu vào trên DTO, chẳng hạn quantity phải dương, rồi trả 400 kèm trường và mã lỗi ổn định. Quyết định còn đủ hàng thuộc nghiệp vụ, được kiểm tra khi cập nhật tồn kho trong giao dịch. Nếu trạng thái hiện tại khiến đơn không thể tạo, hợp đồng API có thể dùng 409 và mã OUT_OF_STOCK. Frontend dựa vào mã lỗi để dịch thông báo và cho người dùng điều chỉnh.',
@@ -29,6 +37,8 @@ export const cards = [
   },
   {
     id: 'java-clock', track: 'java', level: 'Nền tảng',
+    followup: 'Mở rộng sang cửa hàng có đổi giờ mùa hè. Có thể lấy đầu ngày rồi cộng Duration.ofHours(24) để tìm cuối ngày không?',
+    followupAnswer: 'Một ngày địa phương có thể dài 23 hoặc 25 giờ. Tôi lấy ngày địa phương kế tiếp bằng plusDays(1), tìm atStartOfDay(zone) của ngày đó rồi chuyển thành Instant. Test chọn đúng ngày chuyển giờ tại múi giờ mà cửa hàng sử dụng.',
     title: 'Mã giảm giá hết hạn đúng nửa đêm',
     prompt: 'Mã có hiệu lực hết ngày 31/12 theo giờ Việt Nam. Test thỉnh thoảng đỏ trên máy CI dùng UTC. Bạn biểu diễn mốc hết hạn và viết test biên ra sao?',
     answer: 'Tôi định nghĩa mốc loại trừ là đầu ngày 01/01 tại ZoneId Asia/Ho_Chi_Minh rồi đổi sang Instant. Điều kiện hiệu lực là thời điểm hiện tại đứng trước mốc này. Tôi tiêm Clock vào dịch vụ, dùng Clock.fixed để thử ngay trước mốc, đúng mốc và sau mốc, chọn độ chính xác phù hợp với dữ liệu lưu trữ.',
@@ -36,6 +46,8 @@ export const cards = [
   },
   {
     id: 'java-pagination', track: 'java', level: 'Nền tảng',
+    followup: 'Người dùng đổi bộ lọc trạng thái nhưng vẫn gửi cursor của truy vấn trước. API nên xử lý thế nào?',
+    followupAnswer: 'Tôi định nghĩa cursor đi kèm bộ lọc, cách sắp xếp và phiên bản định dạng. Server kiểm tra các thuộc tính đó với truy vấn đang nhận. Khi khác nhau, API báo cursor không hợp lệ để client tải lại trang đầu.',
     title: 'Danh sách đơn nhảy trang',
     prompt: 'GET /orders sắp theo created_at giảm dần. Nhiều đơn cùng timestamp và đơn mới liên tục xuất hiện. Người dùng cuộn trang gặp bản ghi trùng. Bạn đề xuất phân trang thế nào?',
     answer: 'Tôi bổ sung id làm khóa phân xử để có thứ tự toàn phần theo created_at DESC, id DESC. Cursor mang cặp giá trị của dòng cuối. Trang kế lọc các cặp đứng sau cursor theo đúng chiều sắp xếp. Index tương ứng hỗ trợ truy vấn. Nếu yêu cầu ảnh chụp nhất quán qua nhiều trang, cần thêm cơ chế snapshot hoặc phiên bản dữ liệu thích hợp.',
@@ -43,6 +55,8 @@ export const cards = [
   },
   {
     id: 'java-optimistic-lock', track: 'java', level: 'Chuyên sâu',
+    followup: 'B có nên tự động tải version mới và gửi lại toàn bộ form cũ sau lỗi 412 không?',
+    followupAnswer: 'Làm vậy có thể ghi đè phần A vừa sửa. Với form tương tác, tôi giữ bản gốc, phần B đã chỉnh và bản hiện tại để nhận diện trường xung đột. Nếu chỉnh các trường độc lập, sản phẩm có thể hỗ trợ hợp nhất và gửi lại với phiên bản mới.',
     title: 'Hai người sửa cùng bản ghi',
     prompt: 'Hai nhân viên tải cùng một phiếu hỗ trợ phiên bản 7. Người A lưu trước. Khi B lưu, dữ liệu của A biến mất. Với Spring Data JPA, bạn bảo vệ cả khoảng thời gian từ lúc mở form đến lúc nhấn lưu như thế nào?',
     answer: 'Tôi đưa version vào dữ liệu trả về và yêu cầu client gửi lại khi cập nhật, có thể qua If-Match. Server đối chiếu phiên bản client với bản hiện tại. Trường @Version còn giúp phát hiện một giao dịch khác cập nhật giữa lần đọc và flush. Khi xung đột tôi trả phản hồi phù hợp với hợp đồng, chẳng hạn 412 cho If-Match thất bại, để người dùng tải lại và hợp nhất thay đổi.',
@@ -50,6 +64,8 @@ export const cards = [
   },
   {
     id: 'java-n-plus-one', track: 'java', level: 'Chuyên sâu',
+    followup: 'Ngày mai trang đơn còn hiển thị tất cả dòng hàng. Fetch join quan hệ to-many cùng LIMIT có rủi ro gì?',
+    followupAnswer: 'Mỗi đơn có thể tạo nhiều dòng ở kết quả join. Giới hạn trên các dòng join có thể cắt mất đơn hoặc khiến ORM phân trang trong bộ nhớ. Tôi phân trang ID đơn trước, lấy các dòng hàng của nhóm ID bằng truy vấn thứ hai rồi khôi phục thứ tự trang.',
     title: 'Một trang đơn hàng phát sinh 51 truy vấn',
     prompt: 'API trả 50 đơn và tên khách hàng. Log cho thấy một truy vấn lấy đơn rồi thêm 50 lần lấy khách khi dựng JSON. Bạn chẩn đoán, chọn cách sửa và đo lại như thế nào?',
     answer: 'Tôi xem SQL cùng dữ liệu đại diện để xác định truy cập quan hệ lazy trong vòng lặp. Với một tên khách cho mỗi đơn, DTO projection có join sẽ lấy đúng các cột trong cùng truy vấn. Fetch join quan hệ to-one cũng là lựa chọn nếu cần entity. Tôi kiểm tra số truy vấn, số dòng và thời gian cho một trang đầy, tính riêng truy vấn count nếu API trả tổng số trang.',
@@ -57,6 +73,8 @@ export const cards = [
   },
   {
     id: 'java-tx-boundary', track: 'java', level: 'Chuyên sâu',
+    followup: 'Nếu importBatch vẫn giữ giao dịch ngoài và mỗi saveOne mở REQUIRES_NEW, điều gì có thể xảy ra khi nhiều batch chạy đồng thời?',
+    followupAnswer: 'Trong cấu hình JDBC thông thường, giao dịch ngoài có thể giữ kết nối trong khi chờ giao dịch trong mượn kết nối khác. Nhiều batch có thể làm cạn pool. Tôi xem lại nhu cầu giao dịch ngoài, giới hạn đồng thời và đo thời gian chờ kết nối.',
     title: 'Giao dịch mới chưa được tạo',
     prompt: 'Trong chế độ proxy mặc định của Spring, importBatch() gọi this.saveOne(). saveOne() có @Transactional(REQUIRES_NEW). Một dòng lỗi khiến kết quả khác kỳ vọng mỗi dòng là một giao dịch. Bạn phân tích đường gọi và cách xác nhận bản sửa?',
     answer: 'Lời gọi nội bộ trên this bỏ qua transaction interceptor của proxy. Tôi tách saveOne sang bean khác và gọi qua bean được tiêm, hoặc dùng TransactionTemplate với propagation phù hợp. Tôi quyết định rõ ngoại lệ nào rollback và xử lý lỗi ở vòng lặp bên ngoài theo chính sách nhập. Integration test gửi ba dòng với dòng giữa lỗi rồi đọc DB sau khi các giao dịch kết thúc.',
@@ -64,6 +82,8 @@ export const cards = [
   },
   {
     id: 'java-threadpool', track: 'java', level: 'Chuyên sâu',
+    followup: 'Nếu thay hàng đợi bằng broker bền, có nên cho phép backlog tăng vô hạn không?',
+    followupAnswer: 'Tôi đặt ngân sách cho tuổi tác vụ chờ theo thời hạn nghiệp vụ và theo dõi tuổi bản tin cũ nhất. Khi vượt ngân sách, hệ thống có thể hạn chế tiếp nhận hoặc tăng năng lực tiêu thụ trong giới hạn phụ thuộc. Tác vụ hết hạn cần một trạng thái kết thúc rõ ràng cho người gửi.',
     title: 'Hàng đợi xử lý ảnh tăng mãi',
     prompt: 'Dịch vụ nhận 200 tác vụ mỗi giây nhưng chỉ xử lý được 80. Executor dùng hàng đợi không giới hạn. Bạn sẽ thay đổi cách nhận tải và báo cáo trạng thái thế nào?',
     answer: 'Tôi đo tốc độ vào, tốc độ hoàn tất và tuổi tác vụ chờ. Hàng đợi hữu hạn cùng chính sách từ chối rõ ràng giới hạn bộ nhớ và thời gian chờ. Nếu hợp đồng cho phép xử lý sau, tôi chỉ xác nhận đã nhận khi công việc được lưu bền và trả ID theo dõi. Khi năng lực đã đầy, API báo quá tải và hướng dẫn retry thích hợp. Tăng số worker cần xét giới hạn CPU, I/O và dịch vụ phụ thuộc.',
@@ -71,6 +91,8 @@ export const cards = [
   },
   {
     id: 'java-index', track: 'java', level: 'Chuyên sâu',
+    followup: 'Vì sao đo index chỉ bằng một khách có hai đơn có thể dẫn tới kết luận sai?',
+    followupAnswer: 'Dữ liệu lệch khiến chi phí quét và phương án truy vấn của khách có hàng triệu đơn khác hẳn. Tôi đo các nhóm phân vị theo số đơn, cả trang đầu và trang sâu, trên bộ dữ liệu có phân bố gần thực tế.',
     title: 'Index nào cho trang lịch sử?',
     prompt: 'Một bảng lớn thường chạy WHERE customer_id = ? ORDER BY created_at DESC, id DESC LIMIT 20. Bạn chọn index ứng viên nào và thuyết phục nhóm rằng nó đáng chi phí ghi ra sao?',
     answer: 'Tôi thử index ghép theo customer_id, created_at, id với chiều sắp xếp hỗ trợ truy vấn trên hệ quản trị đang dùng. Cột lọc bằng ở trước, hai cột tiếp theo hỗ trợ đọc đúng thứ tự và dừng sau 20 dòng. Tôi so sánh kế hoạch thực thi và độ trễ trên các khách có phân bố dữ liệu khác nhau, đồng thời đo chi phí insert, update và kích thước index.',
@@ -78,6 +100,8 @@ export const cards = [
   },
   {
     id: 'java-cache', track: 'java', level: 'Chuyên sâu',
+    followup: 'Khi một giá phổ biến hết TTL, hàng nghìn request đồng loạt miss. Làm sao giảm tải DB?',
+    followupAnswer: 'Tôi gộp các lần nạp lại cùng một khóa để một worker đọc DB, các request khác chờ có giới hạn. Nếu nghiệp vụ cho phép, tôi phục vụ bản cũ trong khoảng làm mới ngắn và ghi rõ giới hạn độ cũ.',
     title: 'Giá cũ xuất hiện sau khi vừa xóa cache',
     prompt: 'Request A đọc giá cũ từ DB khi cache miss. B cập nhật giá và xóa cache. Sau đó A ghi lại giá cũ vào cache. Bạn giải thích trình tự này và chọn mức bảo đảm phù hợp cho trang xem giá và bước thanh toán?',
     answer: 'Xóa cache sau khi commit vẫn cho phép một reader đã lấy giá cũ ghi đè vào cache sau đó. Trang xem có thể chấp nhận độ trễ hữu hạn nếu có TTL phù hợp và đo tỷ lệ đọc cũ. Nếu dùng phiên bản để bảo vệ cache, thao tác so sánh và ghi phải nguyên tử, đồng thời giữ được mốc phiên bản mới kể cả khi invalidation. Ở bước chốt đơn tôi xác minh giá theo quy tắc giao dịch hoặc báo giá đã khóa.',
@@ -85,6 +109,8 @@ export const cards = [
   },
   {
     id: 'micro-boundary', track: 'micro', level: 'Nền tảng',
+    followup: 'Sau khi tách vận chuyển, báo cáo doanh thu cần cả phí vận chuyển và tổng đơn. Bạn thiết kế đường đọc thế nào?',
+    followupAnswer: 'Với báo cáo chấp nhận trễ, tôi xây projection từ dữ liệu do từng dịch vụ công bố, nối theo order ID và hiển thị mốc cập nhật. Nếu cần đối soát chính xác tại một kỳ, tôi thống nhất mốc chốt và quy tắc xử lý điều chỉnh đến muộn.',
     title: 'Tách dịch vụ theo năng lực nghiệp vụ',
     prompt: 'Nhóm muốn chia ứng dụng bán hàng thành controller-service, validator-service và database-service. Một yêu cầu nhỏ sẽ gọi cả ba. Bạn đề xuất cách tìm ranh giới dịch vụ đầu tiên?',
     answer: 'Tôi vẽ luồng nghiệp vụ và xác định phần có dữ liệu, quy tắc và nhịp thay đổi gắn chặt, chẳng hạn quản lý vận chuyển. Tôi hỏi nhóm nào chịu trách nhiệm vận hành và giao kèo nào có thể công bố ổn định. Trước khi tách triển khai, tôi có thể tạo ranh giới module và đo số lần hai phần phải sửa đồng thời.',
@@ -92,6 +118,8 @@ export const cards = [
   },
   {
     id: 'micro-timeout', track: 'micro', level: 'Nền tảng',
+    followup: 'B nhận request khi chỉ còn 30 ms trong deadline, trong khi C thường mất 120 ms. B nên xử lý thế nào?',
+    followupAnswer: 'B kiểm tra ngân sách còn lại trước khi bắt đầu công việc tốn kém. Với một phụ thuộc bắt buộc và không còn đủ ngân sách, B kết thúc sớm bằng lỗi thích hợp. Với phần tùy chọn có thể bỏ, B trả phần kết quả còn dùng được theo hợp đồng.',
     title: 'Chia ngân sách thời gian của request',
     prompt: 'Gateway cho phép 800 ms. A gọi B, B gọi C, nhưng mỗi client đều chờ 2 giây. Sau khi người dùng nhận timeout, C vẫn làm việc. Bạn bố trí deadline và xử lý công việc đang chạy thế nào?',
     answer: 'Tôi truyền deadline xuyên chuỗi gọi, tính phần thời gian còn lại ở từng hop và chừa ngân sách trả phản hồi. Mỗi client cấu hình timeout kết nối và thời gian chờ phù hợp giới hạn còn lại. Tôi truyền tín hiệu hủy khi thư viện và tác vụ hỗ trợ. Nếu phía xa đã commit, timeout của client chỉ cho biết kết quả chưa rõ nên cần tra trạng thái hoặc retry có tính idempotent.',
@@ -99,6 +127,8 @@ export const cards = [
   },
   {
     id: 'micro-backoff', track: 'micro', level: 'Nền tảng',
+    followup: 'Bạn chọn mẫu số nào để nhận ra retry đang che giấu sự cố phụ thuộc?',
+    followupAnswer: 'Tôi tách lần gọi gốc khỏi lần thử lại. Tỷ lệ yêu cầu logic thành công đo trải nghiệm người dùng, còn số lượt thử trên mỗi yêu cầu và tỷ lệ thành công ngay lần đầu cho thấy chi phí phụ thuộc đang tăng dù kết quả cuối vẫn xanh.',
     title: 'Ba tầng cùng thử lại',
     prompt: 'A gọi B, B gọi C, C gọi kho. Mỗi tầng cho tối đa ba lần gọi gồm lần đầu. Khi kho quá tải, một yêu cầu có thể tạo bao nhiêu lần gọi xuống kho? Bạn đổi chính sách thế nào?',
     answer: 'Nếu mọi lần đều đi đến kho và đều thất bại, số lần tối đa là 3 × 3 × 3 = 27. Tôi chọn một tầng có đủ ngữ cảnh để retry những lỗi tạm thời, với giới hạn lượt và deadline. Backoff có jitter giúp giãn các lần thử, còn ngân sách retry giúp hạn chế khuếch đại. Thao tác ghi cần bảo đảm idempotency trước khi thử lại.',
@@ -106,6 +136,8 @@ export const cards = [
   },
   {
     id: 'micro-readiness', track: 'micro', level: 'Nền tảng',
+    followup: 'Khi thay phiên bản, readiness đã chuyển sang false. Các request đang xử lý trong pod cần được đối xử thế nào?',
+    followupAnswer: 'Tôi dành thời gian drain cho request đang chạy, tính cả độ trễ cập nhật route ở load balancer. Ứng dụng xử lý tín hiệu dừng, ngừng nhận công việc mới và chờ phần đang làm đến một hạn cuối trước khi kết thúc.',
     title: 'Pod còn sống nhưng chưa nhận được traffic',
     prompt: 'Sau triển khai, pod khởi động chậm vì nạp cấu hình. Khi một DB dùng chung chập chờn, cả cụm liên tục khởi động lại. Bạn tách startup, readiness và liveness theo mục đích nào?',
     answer: 'Startup probe dành thời gian cho giai đoạn khởi động trước các kiểm tra thường xuyên. Readiness quyết định pod có nên nhận yêu cầu mới và nên phản ánh khả năng phục vụ thực tế. Liveness phát hiện lỗi mà khởi động lại chính tiến trình có thể khắc phục. Tôi tránh dùng sự sống của DB làm điều kiện liveness cho mọi pod vì restart đồng loạt còn gây thêm tải.',
@@ -113,6 +145,8 @@ export const cards = [
   },
   {
     id: 'micro-contract', track: 'micro', level: 'Nền tảng',
+    followup: 'amount bắt đầu tính bằng đơn vị nhỏ nhất của tiền tệ, còn total dùng số thập phân. Nhân 100 cho mọi giao dịch có ổn không?',
+    followupAnswer: 'Số chữ số thập phân quy ước phụ thuộc loại tiền và hợp đồng với đối tác. Tôi gắn currency cùng amount, ghi rõ đơn vị và dùng bộ quy đổi đã thống nhất. Test dữ liệu mẫu phải có cả loại tiền không dùng hai chữ số thập phân.',
     title: 'Đổi tên trường khi còn client cũ',
     prompt: 'API thanh toán muốn đổi total thành amount. Ứng dụng di động cũ vẫn đọc total và thời điểm cập nhật từng máy khác nhau. Bạn lập thứ tự triển khai và điều kiện ngừng trường cũ?',
     answer: 'Tôi bổ sung amount có ngữ nghĩa và đơn vị rõ ràng, giữ total nhất quán trong giai đoạn chuyển tiếp. Tôi kiểm tra các consumer cũ chấp nhận trường mới rồi phát hành client đọc amount. Số liệu phiên bản sử dụng, hợp đồng hỗ trợ và thời hạn ngừng API quyết định khi nào bỏ total hoặc phát hành phiên bản lớn. Contract test bao phủ cả hai dạng consumer.',
@@ -120,6 +154,8 @@ export const cards = [
   },
   {
     id: 'micro-tracing', track: 'micro', level: 'Nền tảng',
+    followup: 'Nếu hệ thống chỉ lưu ngẫu nhiên 1% trace thì bạn làm gì để giữ được đủ mẫu chậm?',
+    followupAnswer: 'Tôi cân nhắc tail sampling để quyết định giữ trace sau khi biết độ trễ hoặc lỗi, vẫn giữ một phần mẫu thường để so sánh. Tôi giới hạn bộ nhớ, thời gian đợi span và chi phí thu thập, còn phân vị độ trễ toàn hệ thống lấy từ histogram metrics.',
     title: 'Tìm 800 ms bị mất ở đâu',
     prompt: 'p95 của checkout tăng từ 300 lên 1.100 ms. Mỗi dịch vụ đều báo CPU dưới 40%. Bạn dùng metrics và trace thế nào để tìm nút thắt?',
     answer: 'Tôi xác định khung thời gian, phiên bản và tuyến checkout bị ảnh hưởng. Tôi so trace chậm với trace điển hình, tìm critical path rồi tách thời gian gọi mạng, chờ pool, truy vấn DB và retry. Metrics theo endpoint và phụ thuộc cho biết hiện tượng rộng đến đâu. Tôi truyền trace context xuyên dịch vụ và đối chiếu log theo trace ID để kiểm tra giả thuyết.',
@@ -127,6 +163,8 @@ export const cards = [
   },
   {
     id: 'micro-idempotency', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Bản ghi idempotency hết hạn sau một ngày nhưng thiết bị có thể gửi lại yêu cầu sau ba ngày. Điều gì xảy ra?',
+    followupAnswer: 'Một lần gửi lại muộn có thể được coi là giao dịch mới. Tôi căn thời gian lưu theo cửa sổ gửi lại thực tế và quy tắc của nhà cung cấp, đồng thời dùng mã thanh toán nghiệp vụ ổn định để đối chiếu dài hạn khi tác động tài chính kéo dài hơn TTL.',
     title: 'Thanh toán lại sau khi mất phản hồi',
     prompt: 'Khách nhấn lại nút thanh toán khi lần đầu bị timeout. Hai instance có thể nhận cùng idempotency key gần như đồng thời. Bạn xử lý cả trường hợp cùng key nhưng khác số tiền thế nào?',
     answer: 'Tôi ràng buộc key theo khách và loại thao tác, dùng unique constraint hoặc thao tác nguyên tử để giành quyền xử lý. Tôi lưu dấu vết nội dung chuẩn hóa để từ chối cùng key nhưng khác yêu cầu. Lần gọi trùng nhận kết quả đã lưu hoặc trạng thái đang xử lý. Với tiền thực hiện qua nhà cung cấp ngoài, tôi chuyển khóa phù hợp sang provider và có đối soát cho trường hợp mất phản hồi sau khi họ đã thu tiền.',
@@ -134,6 +172,8 @@ export const cards = [
   },
   {
     id: 'micro-outbox', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Nếu broker ngừng hoạt động hai giờ, order service vẫn tạo đơn. Bạn cảnh báo và dọn outbox theo chỉ số nào?',
+    followupAnswer: 'Tôi theo dõi số hàng chưa phát, tuổi của hàng chưa phát lâu nhất và tốc độ relay bắt kịp backlog. Tôi lưu đủ dung lượng cho khoảng gián đoạn dự kiến. Chính sách dọn chỉ áp dụng với hàng đã xử lý theo mốc xác nhận đáng tin và thời hạn lưu cần thiết.',
     title: 'Đơn đã tạo nhưng sự kiện chưa phát',
     prompt: 'Order service commit DB rồi publish OrderCreated. Tiến trình chết ở giữa hai bước. Bạn dùng transactional outbox thế nào, và sự cố nào vẫn tạo bản tin trùng?',
     answer: 'Tôi ghi đơn và một outbox row có event ID trong cùng giao dịch DB. Relay đọc hoặc theo dõi thay đổi của outbox để publish rồi cập nhật tiến độ. Nếu relay chết sau khi broker nhận nhưng trước khi relay ghi nhận thành công, sự kiện có thể phát lại. Consumer cần dùng event ID và ghi dấu đã xử lý nguyên tử với cập nhật nghiệp vụ khi kho dữ liệu cho phép.',
@@ -141,6 +181,8 @@ export const cards = [
   },
   {
     id: 'micro-saga', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Lệnh nhả chỗ cũ đến sau khi cùng ghế đã được đặt cho một khách khác. Consumer kiểm tra điều gì?',
+    followupAnswer: 'Lệnh phải chứa reservation ID hoặc phiên bản của lần giữ cụ thể. Tôi chỉ chuyển trạng thái khi ghế vẫn thuộc đúng reservation và đang ở trạng thái cho phép nhả. Lệnh cũ đã hoàn tất hoặc không còn phù hợp được ghi nhận theo chính sách idempotency.',
     title: 'Đã giữ hàng nhưng thanh toán thất bại',
     prompt: 'Quy trình đặt vé gồm giữ chỗ, thu tiền rồi phát vé. Nhà cung cấp xác nhận từ chối thanh toán. Khi lệnh nhả chỗ tiếp tục bị timeout, saga nên làm gì?',
     answer: 'Tôi ghi bền trạng thái nghiệp vụ, yêu cầu bù và mã tương quan để khôi phục được sau restart. Nhả chỗ phải idempotent và chỉ tác động đúng reservation. Tôi thử lại với giới hạn, giám sát các saga mắc kẹt và chuyển đối soát hoặc xử lý thủ công khi cần. Nếu kết quả thu tiền chưa rõ thay vì bị từ chối chắc chắn, tôi kiểm tra provider trước khi chọn bước bù.',
@@ -148,6 +190,8 @@ export const cards = [
   },
   {
     id: 'micro-ordering', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Bản tin cũ nằm trong dead-letter queue một tuần. Khi replay vào projection hiện đã ở phiên bản 20, bạn làm gì?',
+    followupAnswer: 'Tôi đọc loại sự kiện và trạng thái xử lý theo event ID. Với projection snapshot chỉ cần ảnh mới nhất, bản cũ có thể được ghi nhận là đã vượt qua. Với hiệu ứng nghiệp vụ chưa từng thực hiện, tôi phục hồi qua luồng xử lý có đối soát và dedup cho hiệu ứng đó.',
     title: 'Sự kiện phiên bản 8 đến trước phiên bản 7',
     prompt: 'Một projection nhận hai sự kiện cập nhật địa chỉ cùng khách theo thứ tự ngược. Khi nào có thể bỏ phiên bản 7, và khi nào phải phục hồi phần bị thiếu?',
     answer: 'Nếu sự kiện mang toàn bộ trạng thái địa chỉ và mục tiêu là ảnh hiện tại, consumer có thể ghi phiên bản mới nhất bằng điều kiện nguyên tử chỉ nhận version lớn hơn. Nếu sự kiện là phép thay đổi tương đối hoặc mỗi sự kiện sinh hiệu ứng riêng, bỏ bản cũ có thể mất nghiệp vụ. Tôi phát hiện khoảng trống, tạm giữ hoặc đọc lại sự kiện, và dùng cùng partition key cho cùng khách nếu broker hỗ trợ thứ tự trong partition.',
@@ -155,6 +199,8 @@ export const cards = [
   },
   {
     id: 'micro-breaker', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Nếu mỗi instance tự mở breaker riêng, sau khi scale từ 2 lên 40 instance thì lúc half-open có thể có vấn đề gì?',
+    followupAnswer: 'Số probe toàn cụm có thể tăng theo số instance và dồn tải vào dịch vụ vừa phục hồi. Tôi tính giới hạn probe theo tổng tải phụ thuộc chịu được, thêm độ lệch thời điểm thử và theo dõi tỷ lệ probe thành công khi mở lại lưu lượng.',
     title: 'Gợi ý sản phẩm kéo sập thanh toán',
     prompt: 'Checkout gọi dịch vụ gợi ý để bổ sung ưu đãi tùy chọn. Khi gợi ý treo, các luồng checkout cạn dù timeout đã đặt. Bạn phối hợp bulkhead, circuit breaker và fallback thế nào?',
     answer: 'Tôi giới hạn số cuộc gọi đồng thời dành cho gợi ý bằng bulkhead và đặt timeout theo ngân sách checkout. Khi lỗi hoặc cuộc gọi chậm vượt ngưỡng trong cửa sổ đủ mẫu, breaker mở để ngừng gửi thêm tải, rồi cho một số probe ở trạng thái half-open. Với gợi ý tùy chọn tôi có thể trả danh sách rỗng. Tôi đo tỷ lệ fallback và xác minh tổng tiền vẫn đúng theo hợp đồng nghiệp vụ.',
@@ -162,6 +208,8 @@ export const cards = [
   },
   {
     id: 'micro-backfill', track: 'micro', level: 'Chuyên sâu',
+    followup: 'Trong lúc backfill, một đơn bị xóa nhưng bản snapshot cũ của nó đến projection sau sự kiện xóa. Làm sao tránh đơn xuất hiện trở lại?',
+    followupAnswer: 'Tôi mang theo phiên bản hoặc vị trí thay đổi và lưu dấu xóa đủ lâu để bản cũ không ghi đè được. Có thể tách bảng staging cho snapshot rồi phát lại toàn bộ thay đổi từ mốc snapshot theo thứ tự trước khi chuyển đọc.',
     title: 'Bổ sung mô hình đọc khi hệ thống đang chạy',
     prompt: 'Bạn xây bảng tra cứu mới từ 20 triệu đơn trong khi các đơn tiếp tục thay đổi. Nếu chỉ quét bảng rồi mới bật consumer, một số cập nhật có thể mất. Bạn lên kế hoạch chuyển đọc thế nào?',
     answer: 'Tôi thiết lập mốc thay đổi gắn với snapshot nhất quán hoặc dùng cơ chế snapshot kết hợp CDC có hỗ trợ của nguồn. Backfill theo lô có checkpoint và tái chạy an toàn. Sau đó áp dụng thay đổi từ mốc, xử lý trùng và thứ tự theo từng đơn. Tôi so sánh mẫu dữ liệu, kiểm tra độ trễ rồi chuyển dần traffic đọc, giữ đường quay lại nguồn cũ trong giai đoạn quan sát.',

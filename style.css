@@ -1,6 +1,8 @@
 * { box-sizing: border-box }
 .skip-link { position:absolute; left:1rem; top:0; transform:translateY(-120%); z-index:2; background:white; color:#122b29; padding:10px 14px }
 .skip-link:focus { transform:translateY(0) }
+.study-footer { width:min(1220px,90%); margin:0 auto 2rem; padding-top:1rem; border-top:1px solid var(--line) }
+.study-footer a { color:var(--green); font-weight:650; text-underline-offset:3px }
 :root { color-scheme: light; --ink:#122b29; --paper:#f6f5ed; --line:#ced2c6; --green:#216953; --lime:#d4f783; --serif:Cambria,"Times New Roman",serif }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif }
 header { background:var(--ink); color:white; height:66px; display:flex; align-items:center; justify-content:space-between; padding:0 max(5vw,20px) }
