@@ -54,9 +54,15 @@ try {
     assert.ok(await field('submit').isDisabled());
     await field('draft').fill('Câu trả lời thứ ' + i);
     if (i === 0) {
+      await field('clock').locator('summary').click();
+      await field('time-switch').click();
+      assert.equal(await field('time-switch').innerText(), 'Tạm dừng');
+      await field('time-switch').click();
       await page.reload();
       assert.equal(await field('draft').inputValue(), 'Câu trả lời thứ 0');
       assert.equal(await field('track').inputValue(), 'micro');
+      assert.equal(await field('time-switch').innerText(), 'Tiếp tục bấm giờ');
+      await field('time-switch').click();
     }
     await field('submit').click();
     await field('feedback').waitFor();
@@ -68,6 +74,7 @@ try {
       await field('feedback').waitFor();
       assert.ok(await field('criteria').getByRole('checkbox').first().isChecked());
       assert.equal(await field('draft').getAttribute('readonly'), '');
+      assert.ok(await field('time-switch').isHidden());
       await field('deeper').locator('summary').click();
       assert.ok(await field('extra-submit').isDisabled());
       await field('extra-draft').fill('Tôi sẽ đo lại khi thử ở tải cao.');

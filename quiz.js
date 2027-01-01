@@ -3,6 +3,7 @@ import { createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer } f
 import { buildNotebook } from './notebook.js';
 import { renderFeedback, renderQuestion, renderResults } from './quiz-view.js';
 import { interviewJournal } from './journal.js';
+import { practiceClock } from './practice-timer.js';
 
 const el = id => document.getElementById(id);
 const key = 'daily-forge-quiz-v1';
@@ -11,6 +12,7 @@ const filters = ['track', 'mode', 'size', 'difficulty'];
 const byId = new Map(cards.map(card => [card.id, card]));
 let state = normalizeQuiz(null, cards);
 const renderJournal = interviewJournal(cards, () => state.records, begin);
+const renderClock = practiceClock(() => state.round, persist);
 try {
   state = normalizeQuiz(JSON.parse(localStorage.getItem(key)), cards);
   const saved = JSON.parse(localStorage.getItem(settingsKey));
@@ -54,6 +56,7 @@ function render(focus = false) {
   el('export').hidden = !entries.length;
   const active = Boolean(round && round.index < round.ids.length);
   renderJournal(active);
+  renderClock();
   updateSettings(active);
   el('welcome').hidden = Boolean(round);
   el('session').hidden = !active;

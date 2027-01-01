@@ -1,3 +1,5 @@
+import { restoreTimer, pauseTimer, elapsedTime } from './practice-timer.js';
+
 function isRating(value) {
   return value === 'again' || value === 'known';
 }
@@ -73,6 +75,8 @@ export function normalizeQuiz(raw, cards) {
       const followup = restoreFollowup(entry.followup);
       if (followup) records[id].followup = followup;
       if (validCriteria(entry.matched, cardById.get(id).criteria?.length || 0)) records[id].matched = [...entry.matched];
+      const timer = restoreTimer(entry.timer);
+      if (timer && timer.since === null) records[id].timer = timer;
     }
   }
 
@@ -88,19 +92,23 @@ export function normalizeQuiz(raw, cards) {
   const submitted = round.submitted === true && draft.trim().length > 0;
   const followup = submitted && restoreFollowup(round.followup);
   const matched = submitted && validCriteria(round.matched, cardById.get(round.ids[round.index])?.criteria?.length || 0);
+  const timer = round.index < round.ids.length && restoreTimer(round.timer);
   return {
     records,
     round: {
       ids: [...round.ids], index: round.index, draft,
-      submitted, ...(followup ? { followup } : {}), ...(matched ? {matched:[...round.matched]} : {})
+      submitted, ...(followup ? { followup } : {}), ...(matched ? {matched:[...round.matched]} : {}),
+      ...(timer ? {timer: submitted ? pauseTimer(timer) : timer} : {})
     }
   };
 }
 
-export function submitAnswer(state) {
+export function submitAnswer(state, now = Date.now()) {
   const { round } = state;
   if (!round || round.index >= round.ids.length || round.submitted || !round.draft.trim()) return state;
-  return { ...state, round: { ...round, submitted: true } };
+  const submitted = { ...round, submitted: true };
+  if (round.timer) submitted.timer = pauseTimer(round.timer, now);
+  return { ...state, round: submitted };
 }
 
 export function rateAnswer(state, rating, today = calendarDay()) {
@@ -119,6 +127,7 @@ export function rateAnswer(state, rating, today = calendarDay()) {
   const followup = restoreFollowup(round.followup);
   if (followup) record.followup = followup;
   if (Array.isArray(round.matched)) record.matched = [...round.matched];
+  if (round.timer) record.timer = {...round.timer, elapsed:elapsedTime(round.timer), since:null};
   return {
     records: { ...records, [id]: record },
     round: { ids: round.ids, index: round.index + 1, draft: '', submitted: false }

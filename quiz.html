@@ -53,6 +53,16 @@
         <div class="quiz-meta"><span id="position"></span> · <span id="subject"></span> · <span id="level"></span></div>
         <progress id="round-progress" value="0" max="1" aria-label="Số câu đã tự đánh giá trong phiên"></progress>
         <h2 id="card-title"></h2><p class="quiz-prompt" id="prompt"></p>
+        <details id="clock" class="practice-clock">
+          <summary>Bấm giờ trả lời</summary>
+          <div class="clock-tools">
+            <label id="time-goal-label" for="time-goal">Mục tiêu
+              <select id="time-goal"><option value="120">2 phút</option><option value="300">5 phút</option></select>
+            </label>
+            <span id="time-value" role="timer" aria-label="Thời gian đã dùng và mục tiêu" hidden></span>
+            <button id="time-switch" type="button" class="secondary">Bắt đầu bấm giờ</button>
+          </div><p id="time-message" role="status"></p>
+        </details>
         <form id="answer-form" class="quiz-answer">
           <label for="draft">Câu trả lời của bạn</label>
           <textarea id="draft" rows="6" placeholder="Bạn sẽ kiểm tra điều gì trước? Bạn chọn giải pháp nào, và vì sao?"></textarea>

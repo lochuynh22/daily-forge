@@ -24,6 +24,8 @@ Mỗi tình huống có thêm một câu hỏi đào sâu. Bạn có thể thử
 
 Sau khi chốt, đánh dấu những ý bạn thực sự đã nêu. Sổ phỏng vấn sẽ ghi lại các ý còn thiếu và giữ chúng trong bản xuất Markdown. Mục **Đọc sâu** dẫn đến tài liệu tương ứng với từng tình huống.
 
+Khi muốn luyện nói ngắn gọn, mở **Bấm giờ trả lời** và chọn mục tiêu 2 hoặc 5 phút. Đồng hồ hỗ trợ tạm dừng, tiếp tục và tự dừng khi bạn chốt đáp án. Bạn vẫn có thể viết tiếp sau thời gian mục tiêu.
+
 ## Học ngoại tuyến và ôn bài cũ
 
 Trên trang sao lưu, chọn **Tải để học ngoại tuyến** trước khi mất mạng. Khi trình duyệt báo đã lưu, lộ trình và quiz có thể mở lại trên cùng thiết bị. Các liên kết LeetCode vẫn cần mạng. Trong phòng phỏng vấn, **Sổ phỏng vấn** hiển thị lịch ôn bảy ngày, hỗ trợ tìm câu đã làm bằng tiếng Việt có dấu hoặc không dấu và bắt đầu luyện lại từng câu.

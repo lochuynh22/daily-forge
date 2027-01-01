@@ -1,4 +1,5 @@
 import { calendarDay, eligibleCards } from './quiz-engine.js';
+import { timerText } from './practice-timer.js';
 
 const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd');
 const displayDate = day => new Date(day * 86400000).toLocaleDateString('vi-VN', { timeZone:'UTC', day:'numeric', month:'numeric' });
@@ -43,6 +44,7 @@ export function interviewJournal(cards, getRecords, startReview) {
       heading.append(stats);
       const ownAnswer = element('p', record.answer);
       item.append(heading, element('h4','Bạn đã trả lời'), ownAnswer);
+      if (record.timer) item.append(element('small', 'Thời gian trả lời: ' + timerText(record.timer.elapsed)));
       if (record.matched) {
         const missing = card.criteria.filter((_, i) => !record.matched.includes(i));
         if (missing.length) {
