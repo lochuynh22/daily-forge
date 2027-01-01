@@ -22,14 +22,20 @@ try {
 } catch {
   el('storage-status').textContent = 'Không đọc được phiên trước trên trình duyệt này.';
 }
+const requestedTrack = new URLSearchParams(location.search).get('track');
+if (requestedTrack === 'java' || requestedTrack === 'micro') {
+  el('track').value = requestedTrack;
+  el('mode').value = 'mix';
+}
 
 function persist() {
+  let message = 'Đã lưu trên thiết bị này.';
   try {
     localStorage.setItem(key, JSON.stringify(state));
-    el('storage-status').textContent = 'Đã lưu trên thiết bị này.';
   } catch {
-    el('storage-status').textContent = 'Không thể lưu trên thiết bị. Hãy sao chép câu trả lời trước khi rời trang.';
+    message = 'Không thể lưu trên thiết bị. Hãy sao chép câu trả lời trước khi rời trang.';
   }
+  if (el('storage-status').textContent !== message) el('storage-status').textContent = message;
 }
 
 function options() {

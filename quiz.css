@@ -83,6 +83,8 @@
 .quiz-controls label { margin: 14px 0 5px; font-size: .89rem; }
 .quiz-controls select { min-height: 44px; }
 #quiz-filters { padding:0; border:0; margin:0; min-width:0 }
+#quiz-filters > label:first-child { margin-top:0 }
+.filter-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(6.6rem,100%),1fr)); gap:0 8px }
 .quiz-controls #start { width: 100%; margin-top: 18px; }
 .quiz-controls p, .quiz-controls small { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .quiz-card {

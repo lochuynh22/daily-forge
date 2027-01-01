@@ -33,6 +33,11 @@ try {
   const field = id => page.locator('#' + id);
   await page.goto(base + '/');
   await field('title').waitFor();
+  await page.goto(base + '/#java-11');
+  await field('interview-link').click();
+  await page.waitForFunction(() => !document.getElementById('quiz-filters').disabled);
+  assert.equal(await field('track').inputValue(), 'micro');
+  await page.goto(base + '/');
   await field('reply').fill('Một câu trả lời độc lập.');
   await field('reveal').click();
   assert.ok(await field('answer').innerText());

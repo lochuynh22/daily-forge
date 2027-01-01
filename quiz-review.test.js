@@ -4,6 +4,7 @@ import { cards } from './cards.js';
 import { calendarDay, createRound, eligibleCards, normalizeQuiz, rateAnswer } from './quiz-engine.js';
 import { buildNotebook } from './notebook.js';
 import { normalizeProgress } from './progress.js';
+import { days } from './plan.js';
 
 test('interview bank is balanced by topic and difficulty, with three concrete criteria per scenario', () => {
   assert.equal(new Set(cards.map(card => card.id)).size, 24);
@@ -17,6 +18,7 @@ test('interview bank is balanced by topic and difficulty, with three concrete cr
     assert.ok(card.followup.trim() && card.followupAnswer.trim());
     assert.equal(new URL(card.reading.url).protocol, 'https:');
     assert.ok(card.reading.title.trim());
+    if (card.lessonId) assert.ok(days.some(day => day.id === card.lessonId));
     assert.equal(new Set(card.criteria).size, 3);
   }
 });

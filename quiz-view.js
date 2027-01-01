@@ -11,6 +11,10 @@ export function renderFeedback(card, round, records) {
     reading.href = card.reading.url;
     reading.textContent = 'Đọc sâu · ' + card.reading.title + ' ↗';
   }
+  const lesson = el('related-lesson');
+  lesson.hidden = !revealed || !card.lessonId;
+  if (lesson.hidden) lesson.removeAttribute('href');
+  else lesson.href = './#' + card.lessonId;
   el('criteria').replaceChildren(...(revealed ? card.criteria : []).map((item, index) => {
     const li = document.createElement('li');
     const label = document.createElement('label');

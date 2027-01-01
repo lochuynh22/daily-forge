@@ -75,6 +75,13 @@ function render() {
   renderSchedule(visible);
   el('day').textContent = 'TUẦN ' + Math.ceil(active.number / 7) + ' / BUỔI ' + active.number;
   el('category').textContent = tracks[active.track];
+  const practice = el('interview-link');
+  practice.hidden = active.track !== 'java';
+  if (!practice.hidden) {
+    const micro = Number(active.id.slice(5)) >= 10;
+    practice.href = './quiz.html?track=' + (micro ? 'micro' : 'java');
+    practice.textContent = 'Luyện phỏng vấn ' + (micro ? 'microservices' : 'Java backend') + ' →';
+  }
   for (const [id, key] of Object.entries({ title:'title', concept:'lesson', exercise:'exercise', question:'question' })) {
     el(id).textContent = active[key];
   }

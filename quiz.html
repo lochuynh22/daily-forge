@@ -37,10 +37,12 @@
         <select id="track"><option value="all">Cả hai chủ đề</option><option value="java">Java backend</option><option value="micro">Microservices</option></select>
         <label for="mode">Cách luyện</label>
         <select id="mode"><option value="mix">Ưu tiên câu chưa gặp</option><option value="review">Chỉ ôn câu còn vướng</option><option value="due">Ôn theo lịch hôm nay</option></select>
-        <label for="difficulty">Độ khó</label>
-        <select id="difficulty"><option value="all">Mọi cấp độ</option><option>Nền tảng</option><option>Chuyên sâu</option></select>
-        <label for="size">Số câu mỗi phiên</label>
-        <select id="size"><option value="3">3 câu</option><option value="5" selected>5 câu</option><option value="10">10 câu</option></select>
+        <div class="filter-pair">
+          <div><label for="difficulty">Độ khó</label>
+            <select id="difficulty"><option value="all">Mọi cấp độ</option><option>Nền tảng</option><option>Chuyên sâu</option></select></div>
+          <div><label for="size">Số câu mỗi phiên</label>
+            <select id="size"><option value="3">3 câu</option><option value="5" selected>5 câu</option><option value="10">10 câu</option></select></div>
+        </div>
         <button id="start" disabled>Bắt đầu luyện →</button>
         </fieldset>
       </form>
@@ -80,6 +82,7 @@
             <ul id="criteria"></ul><p id="rubric-status" role="status"></p>
           </fieldset>
           <p><a id="reading" target="_blank" rel="noopener noreferrer"></a></p>
+          <p><a id="related-lesson" hidden>Ôn bài thực hành liên quan trong lộ trình →</a></p>
           <details id="previous" hidden><summary>So với lần trả lời trước</summary><p id="old-answer"></p></details>
           <details id="deeper">
             <summary>Luyện thêm câu hỏi đào sâu</summary>
