@@ -12,6 +12,16 @@ Lộ trình tiếng Việt gồm 42 buổi trong 6 tuần. Mỗi chu kỳ ba bu�
 
 Ghi chú và tiến độ nằm trong bộ nhớ cục bộ của trình duyệt. Mỗi buổi có đường dẫn riêng để đánh dấu trang. Khi đổi thiết bị hoặc xóa dữ liệu trang, bạn sẽ có một sổ luyện tập riêng.
 
-## Chạy trên máy
+## Quiz phỏng vấn
+
+[Mở phòng phỏng vấn Java backend và microservices](https://lochuynh22.github.io/daily-forge/quiz.html)
+
+Chọn phiên 3, 5 hoặc 10 câu trong 24 tình huống. Có thể lọc theo chủ đề và độ khó. Viết câu trả lời rồi chốt để mở đáp án cùng ba tiêu chí đối chiếu. Khi luyện lại, bạn có thể so với chính câu trả lời trước. Tải **Sổ ôn tập (.md)** để đọc lại các câu đã đánh giá.
+
+Chọn **Chỉ ôn câu còn vướng** để làm lại ngay. Chế độ **Ôn theo lịch hôm nay** lấy cả câu đến hạn và quá hạn theo ngày trên thiết bị. Lần đầu mỗi câu hẹn ôn vào ngày kế tiếp. Tự đánh giá đã nắm vào đúng hạn hoặc muộn hơn sẽ tăng khoảng cách lần lượt lên 3, 7, 14 rồi 30 ngày. Chọn **Cần ôn lại** đặt lịch về ngày mai. Bản nháp, đáp án đã chốt và vị trí trong phiên tự khôi phục khi mở lại trên cùng trình duyệt.
+
+## Chạy trên máy và kiểm thử
 
 Cần Node.js 20 trở lên. Chạy `npm start` rồi mở [localhost:4173](http://localhost:4173). Chạy `npm test` để kiểm tra cấu trúc lộ trình và cách khôi phục tiến độ.
+
+Để kiểm thử tương tác trên Chromium, chạy `npm ci`, `npx playwright-core install chromium` rồi `npm run test:browser`. Bộ kiểm thử khởi động máy chủ cục bộ trên một cổng trống và kiểm tra bố cục từ 320 đến 1280 px.
