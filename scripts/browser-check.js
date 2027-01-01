@@ -206,6 +206,21 @@ try {
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark');
     await checkAccessibility(page);
   }
+  const midnight = await browser.newContext({timezoneId:'Asia/Ho_Chi_Minh'});
+  await midnight.clock.install({time:new Date('2027-01-01T23:58:00+07:00')});
+  const late = await midnight.newPage();
+  await late.goto(base + '/quiz.html');
+  await late.locator('#daily').click();
+  await late.locator('#draft').fill('Tôi trả lời trước nửa đêm.');
+  await late.locator('#submit').click();
+  await late.locator('#master').click();
+  await late.locator('#mode').selectOption('due');
+  assert.ok(await late.locator('#start').isDisabled());
+  await midnight.clock.fastForward('03:00');
+  assert.ok(await late.locator('#start').isEnabled());
+  await late.locator('#due-now').click();
+  assert.equal(await late.locator('#position').innerText(), 'CÂU 1 / 1');
+  await midnight.close();
   console.log(engine + ' checks passed: lessons, interviews, spaced reviews, accessibility, backups and offline practice.');
 } finally {
   await browser?.close();

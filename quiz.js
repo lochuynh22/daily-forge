@@ -1,5 +1,5 @@
 import { cards } from './cards.js';
-import { createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer, questionOfTheDay } from './quiz-engine.js';
+import { calendarDay, createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer, questionOfTheDay } from './quiz-engine.js';
 import { buildNotebook } from './notebook.js';
 import { renderFeedback, renderQuestion, renderResults } from './quiz-view.js';
 import { interviewJournal } from './journal.js';
@@ -190,5 +190,16 @@ window.addEventListener('storage', event => {
   if (event.key === key || event.key === null) refreshQuiz();
 });
 window.addEventListener('pageshow', event => { if (event.persisted) refreshQuiz(); });
+let displayedDay = calendarDay();
+function refreshCalendar() {
+  const today = calendarDay();
+  if (today === displayedDay || document.hidden) return;
+  displayedDay = today;
+  const active = Boolean(state.round && state.round.index < state.round.ids.length);
+  renderJournal(active);
+  updateSettings(active);
+}
+document.addEventListener('visibilitychange', refreshCalendar);
+setInterval(refreshCalendar, 60000);
 render();
 el('quiz-filters').disabled = false;
