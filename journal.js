@@ -43,6 +43,16 @@ export function interviewJournal(cards, getRecords, startReview) {
       heading.append(stats);
       const ownAnswer = element('p', record.answer);
       item.append(heading, element('h4','Bạn đã trả lời'), ownAnswer);
+      if (record.matched) {
+        const missing = card.criteria.filter((_, i) => !record.matched.includes(i));
+        if (missing.length) {
+          const ul = document.createElement('ul');
+          ul.append(...missing.map(text => element('li', text)));
+          item.append(element('h4','Ý cần bổ sung'), ul);
+        } else {
+          item.append(element('p', 'Bạn đã đối chiếu đủ ' + card.criteria.length + ' ý.'));
+        }
+      }
       if (record.followup?.draft) item.append(element('h4', card.followup), element('p', record.followup.draft));
       const retry = element('button','Thử trả lời lại');
       retry.type = 'button';

@@ -10,7 +10,10 @@ export function buildNotebook(cards, records) {
         'Số lần luyện: ' + record.attempts, '', '**Câu trả lời gần nhất**', '',
         ...record.answer.split(/\r?\n/).map(line => '> ' + line), '',
         '**Đáp án tham khảo**', '', card.answer, '',
-        ...card.criteria.map(item => '- ' + item), '');
+        ...card.criteria.map((item, index) => {
+          if (!record.matched) return '- ' + item;
+          return (record.matched.includes(index) ? '- [x] ' : '- [ ] ') + item;
+        }), '');
       if (record.followup?.draft) {
         lines.push('**Câu hỏi đào sâu**', '', card.followup, '',
           ...record.followup.draft.split(/\r?\n/).map(line => '> ' + line), '');

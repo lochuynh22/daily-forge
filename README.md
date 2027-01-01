@@ -22,6 +22,8 @@ Chọn **Chỉ ôn câu còn vướng** để làm lại ngay. Chế độ **Ôn
 
 Mỗi tình huống có thêm một câu hỏi đào sâu. Bạn có thể thử trả lời câu này sau khi chốt câu chính. Trang [Sao lưu tiến độ](https://lochuynh22.github.io/daily-forge/data.html) cho phép tải toàn bộ tiến độ bài học và quiz, kể cả phiên đang viết, rồi khôi phục trên trình duyệt khác. Khi nhập tệp, trang hiển thị số liệu để bạn kiểm tra và cho phép hoàn tác trong cùng trang.
 
+Sau khi chốt, đánh dấu những ý bạn thực sự đã nêu. Sổ phỏng vấn sẽ ghi lại các ý còn thiếu và giữ chúng trong bản xuất Markdown. Mục **Đọc sâu** dẫn đến tài liệu tương ứng với từng tình huống.
+
 ## Học ngoại tuyến và ôn bài cũ
 
 Trên trang sao lưu, chọn **Tải để học ngoại tuyến** trước khi mất mạng. Khi trình duyệt báo đã lưu, lộ trình và quiz có thể mở lại trên cùng thiết bị. Các liên kết LeetCode vẫn cần mạng. Trong phòng phỏng vấn, **Sổ phỏng vấn** hiển thị lịch ôn bảy ngày, hỗ trợ tìm câu đã làm bằng tiếng Việt có dấu hoặc không dấu và bắt đầu luyện lại từng câu.

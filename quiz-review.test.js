@@ -15,6 +15,8 @@ test('interview bank is balanced by topic and difficulty, with three concrete cr
   for (const card of cards) {
     assert.ok(card.prompt.trim() && card.answer.trim());
     assert.ok(card.followup.trim() && card.followupAnswer.trim());
+    assert.equal(new URL(card.reading.url).protocol, 'https:');
+    assert.ok(card.reading.title.trim());
     assert.equal(new Set(card.criteria).size, 3);
   }
 });

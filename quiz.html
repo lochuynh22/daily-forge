@@ -60,7 +60,10 @@
         </form>
         <section class="quiz-feedback" id="feedback" hidden aria-labelledby="feedback-title">
           <h3 id="feedback-title" tabindex="-1">Đáp án tham khảo</h3>
-          <p id="model"></p><h3>Các ý để tự đối chiếu</h3><ul id="criteria"></ul>
+          <p id="model"></p><fieldset class="rubric"><legend>Những ý bạn đã nêu</legend>
+            <ul id="criteria"></ul><p id="rubric-status" role="status"></p>
+          </fieldset>
+          <p><a id="reading" target="_blank" rel="noopener noreferrer"></a></p>
           <details id="previous" hidden><summary>So với lần trả lời trước</summary><p id="old-answer"></p></details>
           <details id="deeper">
             <summary>Luyện thêm câu hỏi đào sâu</summary>

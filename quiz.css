@@ -134,6 +134,14 @@
 .quiz-feedback ul, .quiz-summary ul { padding-left: 1.25em; }
 .quiz-feedback li + li, .quiz-summary li + li { margin-top: 8px; }
 .quiz-feedback li::marker { color: var(--green); }
+.quiz-feedback a { color:var(--green); text-underline-offset:3px }
+.rubric { padding:0; min-width:0; border:none; margin:16px 0 }
+.rubric legend { font-weight:700; padding:0 }
+.quiz-feedback .rubric ul { list-style:none; padding:0; margin:8px 0 }
+.quiz-feedback .rubric li + li { margin:0 }
+.rubric li label { display:flex; align-items:baseline; gap:.65rem; margin:0; padding:6px 0; cursor:pointer; font-weight:450 }
+.rubric input { flex:none; accent-color:var(--green) }
+#rubric-status { color:var(--muted); font-size:.9rem }
 #deeper { border-top:1px solid var(--field-line); padding-top:12px }
 #deeper textarea { min-height:6rem }
 #extra-model { margin-top:12px; border-left:3px solid var(--green); padding-left:12px }

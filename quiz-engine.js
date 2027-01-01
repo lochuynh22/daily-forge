@@ -7,6 +7,11 @@ function restoreFollowup(source) {
   return { draft: source.draft, submitted: source.submitted === true };
 }
 
+function validCriteria(indices, count) {
+  return Array.isArray(indices) && indices.every(i => Number.isInteger(i) && i >= 0 && i < count) &&
+    new Set(indices).size === indices.length;
+}
+
 function shuffle(ids, random) {
   for (let i = ids.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -50,7 +55,8 @@ export function createRound(cards, records = {}, options = {}, random = Math.ran
 }
 
 export function normalizeQuiz(raw, cards) {
-  const validIds = new Set(cards.map(card => card.id));
+  const cardById = new Map(cards.map(card => [card.id, card]));
+  const validIds = new Set(cardById.keys());
   const records = {};
   for (const id of validIds) {
     const entry = raw?.records?.[id];
@@ -66,6 +72,7 @@ export function normalizeQuiz(raw, cards) {
       }
       const followup = restoreFollowup(entry.followup);
       if (followup) records[id].followup = followup;
+      if (validCriteria(entry.matched, cardById.get(id).criteria?.length || 0)) records[id].matched = [...entry.matched];
     }
   }
 
@@ -80,11 +87,12 @@ export function normalizeQuiz(raw, cards) {
   const draft = round.index < round.ids.length && typeof round.draft === 'string' ? round.draft : '';
   const submitted = round.submitted === true && draft.trim().length > 0;
   const followup = submitted && restoreFollowup(round.followup);
+  const matched = submitted && validCriteria(round.matched, cardById.get(round.ids[round.index])?.criteria?.length || 0);
   return {
     records,
     round: {
       ids: [...round.ids], index: round.index, draft,
-      submitted, ...(followup ? { followup } : {})
+      submitted, ...(followup ? { followup } : {}), ...(matched ? {matched:[...round.matched]} : {})
     }
   };
 }
@@ -110,6 +118,7 @@ export function rateAnswer(state, rating, today = calendarDay()) {
   const record = { rating, attempts, answer: round.draft.trim(), interval, dueDay };
   const followup = restoreFollowup(round.followup);
   if (followup) record.followup = followup;
+  if (Array.isArray(round.matched)) record.matched = [...round.matched];
   return {
     records: { ...records, [id]: record },
     round: { ids: round.ids, index: round.index + 1, draft: '', submitted: false }

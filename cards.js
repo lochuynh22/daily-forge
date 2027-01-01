@@ -1,6 +1,7 @@
 export const cards = [
   {
     id: 'java-map-key', track: 'java', level: 'Nền tảng',
+    reading: { title: 'Java Map', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html' },
     followup: 'Nếu vẫn dùng email làm khóa nhưng nhiều luồng cập nhật map, đổi sang ConcurrentHashMap có giải quyết được hiện tượng mất khóa không?',
     followupAnswer: 'ConcurrentHashMap điều phối truy cập đồng thời vào bảng. Khóa vẫn phải giữ ổn định các trường tham gia equals và hashCode trong suốt thời gian nằm trong bảng. Nếu cần tra theo email thay đổi được, tôi coi đổi email là thao tác cập nhật chỉ mục với quy tắc nhất quán riêng.',
     title: 'Chiếc khóa biến mất trong HashMap',
@@ -10,6 +11,7 @@ export const cards = [
   },
   {
     id: 'java-money', track: 'java', level: 'Nền tảng',
+    reading: { title: 'Java BigDecimal', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html' },
     followup: 'Một phiếu giảm giá 10.000 đồng được chia đều cho ba dòng hàng. Làm sao các dòng cộng lại vẫn đúng 10.000 đồng?',
     followupAnswer: 'Tôi tính theo đơn vị đồng, phân 3.333 đồng cho mỗi dòng rồi gán 1 đồng dư theo quy tắc ổn định, chẳng hạn cho dòng đầu tiên theo ID. Test xác nhận tổng đúng và thứ tự đầu vào thay đổi vẫn cho cùng kết quả phân bổ.',
     title: 'Đối soát hai số tiền bằng nhau',
@@ -19,6 +21,7 @@ export const cards = [
   },
   {
     id: 'java-singleton', track: 'java', level: 'Nền tảng',
+    reading: { title: 'Spring · Bean scopes', url: 'https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html' },
     followup: 'Nếu chỉ thêm synchronized cho hàm gán và hàm tính phí riêng lẻ thì hai request còn có thể trộn dữ liệu không?',
     followupAnswer: 'Có. Sau khi A nhả khóa ở hàm gán, B có thể gán giỏ của B trước khi A vào hàm tính. Khóa trên từng lời gọi không bao trọn chuỗi thao tác. Tôi truyền giỏ trực tiếp vào hàm tính để loại bỏ sự phụ thuộc giữa hai lời gọi.',
     title: 'Hai yêu cầu dùng nhầm giỏ hàng',
@@ -28,6 +31,7 @@ export const cards = [
   },
   {
     id: 'java-rest-validation', track: 'java', level: 'Nền tảng',
+    reading: { title: 'RFC 9110 · HTTP 409 Conflict', url: 'https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.10' },
     followup: 'Có đúng một sản phẩm còn lại và hai giao dịch cùng đặt một chiếc. Cho ví dụ một câu lệnh DB để chỉ một yêu cầu thành công.',
     followupAnswer: 'Tôi cập nhật có điều kiện theo ý tưởng UPDATE stock SET available = available - 1 WHERE product_id = ? AND available >= 1. Một dòng được cập nhật nghĩa là giữ được hàng. Tôi ghi đơn trong cùng giao dịch và trả lỗi nghiệp vụ nếu không có dòng nào được cập nhật.',
     title: 'Lỗi nhập liệu hay xung đột đơn hàng?',
@@ -37,6 +41,7 @@ export const cards = [
   },
   {
     id: 'java-clock', track: 'java', level: 'Nền tảng',
+    reading: { title: 'Java Clock', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html' },
     followup: 'Mở rộng sang cửa hàng có đổi giờ mùa hè. Có thể lấy đầu ngày rồi cộng Duration.ofHours(24) để tìm cuối ngày không?',
     followupAnswer: 'Một ngày địa phương có thể dài 23 hoặc 25 giờ. Tôi lấy ngày địa phương kế tiếp bằng plusDays(1), tìm atStartOfDay(zone) của ngày đó rồi chuyển thành Instant. Test chọn đúng ngày chuyển giờ tại múi giờ mà cửa hàng sử dụng.',
     title: 'Mã giảm giá hết hạn đúng nửa đêm',
@@ -46,6 +51,7 @@ export const cards = [
   },
   {
     id: 'java-pagination', track: 'java', level: 'Nền tảng',
+    reading: { title: 'PostgreSQL · LIMIT và OFFSET', url: 'https://www.postgresql.org/docs/current/queries-limit.html' },
     followup: 'Người dùng đổi bộ lọc trạng thái nhưng vẫn gửi cursor của truy vấn trước. API nên xử lý thế nào?',
     followupAnswer: 'Tôi định nghĩa cursor đi kèm bộ lọc, cách sắp xếp và phiên bản định dạng. Server kiểm tra các thuộc tính đó với truy vấn đang nhận. Khi khác nhau, API báo cursor không hợp lệ để client tải lại trang đầu.',
     title: 'Danh sách đơn nhảy trang',
@@ -55,6 +61,7 @@ export const cards = [
   },
   {
     id: 'java-optimistic-lock', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'Jakarta Persistence · @Version', url: 'https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/Version.html' },
     followup: 'B có nên tự động tải version mới và gửi lại toàn bộ form cũ sau lỗi 412 không?',
     followupAnswer: 'Làm vậy có thể ghi đè phần A vừa sửa. Với form tương tác, tôi giữ bản gốc, phần B đã chỉnh và bản hiện tại để nhận diện trường xung đột. Nếu chỉnh các trường độc lập, sản phẩm có thể hỗ trợ hợp nhất và gửi lại với phiên bản mới.',
     title: 'Hai người sửa cùng bản ghi',
@@ -64,6 +71,7 @@ export const cards = [
   },
   {
     id: 'java-n-plus-one', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'Hibernate · Fetching', url: 'https://docs.hibernate.org/orm/6.6/userguide/html_single/#fetching' },
     followup: 'Ngày mai trang đơn còn hiển thị tất cả dòng hàng. Fetch join quan hệ to-many cùng LIMIT có rủi ro gì?',
     followupAnswer: 'Mỗi đơn có thể tạo nhiều dòng ở kết quả join. Giới hạn trên các dòng join có thể cắt mất đơn hoặc khiến ORM phân trang trong bộ nhớ. Tôi phân trang ID đơn trước, lấy các dòng hàng của nhóm ID bằng truy vấn thứ hai rồi khôi phục thứ tự trang.',
     title: 'Một trang đơn hàng phát sinh 51 truy vấn',
@@ -73,6 +81,7 @@ export const cards = [
   },
   {
     id: 'java-tx-boundary', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'Spring · @Transactional', url: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html' },
     followup: 'Nếu importBatch vẫn giữ giao dịch ngoài và mỗi saveOne mở REQUIRES_NEW, điều gì có thể xảy ra khi nhiều batch chạy đồng thời?',
     followupAnswer: 'Trong cấu hình JDBC thông thường, giao dịch ngoài có thể giữ kết nối trong khi chờ giao dịch trong mượn kết nối khác. Nhiều batch có thể làm cạn pool. Tôi xem lại nhu cầu giao dịch ngoài, giới hạn đồng thời và đo thời gian chờ kết nối.',
     title: 'Giao dịch mới chưa được tạo',
@@ -82,6 +91,7 @@ export const cards = [
   },
   {
     id: 'java-threadpool', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'Java ThreadPoolExecutor', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html' },
     followup: 'Nếu thay hàng đợi bằng broker bền, có nên cho phép backlog tăng vô hạn không?',
     followupAnswer: 'Tôi đặt ngân sách cho tuổi tác vụ chờ theo thời hạn nghiệp vụ và theo dõi tuổi bản tin cũ nhất. Khi vượt ngân sách, hệ thống có thể hạn chế tiếp nhận hoặc tăng năng lực tiêu thụ trong giới hạn phụ thuộc. Tác vụ hết hạn cần một trạng thái kết thúc rõ ràng cho người gửi.',
     title: 'Hàng đợi xử lý ảnh tăng mãi',
@@ -91,6 +101,7 @@ export const cards = [
   },
   {
     id: 'java-index', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'PostgreSQL · Multicolumn indexes', url: 'https://www.postgresql.org/docs/current/indexes-multicolumn.html' },
     followup: 'Vì sao đo index chỉ bằng một khách có hai đơn có thể dẫn tới kết luận sai?',
     followupAnswer: 'Dữ liệu lệch khiến chi phí quét và phương án truy vấn của khách có hàng triệu đơn khác hẳn. Tôi đo các nhóm phân vị theo số đơn, cả trang đầu và trang sâu, trên bộ dữ liệu có phân bố gần thực tế.',
     title: 'Index nào cho trang lịch sử?',
@@ -100,6 +111,7 @@ export const cards = [
   },
   {
     id: 'java-cache', track: 'java', level: 'Chuyên sâu',
+    reading: { title: 'Azure Architecture Center · Cache-aside', url: 'https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside' },
     followup: 'Khi một giá phổ biến hết TTL, hàng nghìn request đồng loạt miss. Làm sao giảm tải DB?',
     followupAnswer: 'Tôi gộp các lần nạp lại cùng một khóa để một worker đọc DB, các request khác chờ có giới hạn. Nếu nghiệp vụ cho phép, tôi phục vụ bản cũ trong khoảng làm mới ngắn và ghi rõ giới hạn độ cũ.',
     title: 'Giá cũ xuất hiện sau khi vừa xóa cache',
@@ -109,6 +121,7 @@ export const cards = [
   },
   {
     id: 'micro-boundary', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'Azure Architecture Center · Domain analysis', url: 'https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis' },
     followup: 'Sau khi tách vận chuyển, báo cáo doanh thu cần cả phí vận chuyển và tổng đơn. Bạn thiết kế đường đọc thế nào?',
     followupAnswer: 'Với báo cáo chấp nhận trễ, tôi xây projection từ dữ liệu do từng dịch vụ công bố, nối theo order ID và hiển thị mốc cập nhật. Nếu cần đối soát chính xác tại một kỳ, tôi thống nhất mốc chốt và quy tắc xử lý điều chỉnh đến muộn.',
     title: 'Tách dịch vụ theo năng lực nghiệp vụ',
@@ -118,6 +131,7 @@ export const cards = [
   },
   {
     id: 'micro-timeout', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'gRPC · Deadlines', url: 'https://grpc.io/docs/guides/deadlines/' },
     followup: 'B nhận request khi chỉ còn 30 ms trong deadline, trong khi C thường mất 120 ms. B nên xử lý thế nào?',
     followupAnswer: 'B kiểm tra ngân sách còn lại trước khi bắt đầu công việc tốn kém. Với một phụ thuộc bắt buộc và không còn đủ ngân sách, B kết thúc sớm bằng lỗi thích hợp. Với phần tùy chọn có thể bỏ, B trả phần kết quả còn dùng được theo hợp đồng.',
     title: 'Chia ngân sách thời gian của request',
@@ -127,6 +141,7 @@ export const cards = [
   },
   {
     id: 'micro-backoff', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'AWS Builders’ Library · Timeouts, retries and jitter', url: 'https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/' },
     followup: 'Bạn chọn mẫu số nào để nhận ra retry đang che giấu sự cố phụ thuộc?',
     followupAnswer: 'Tôi tách lần gọi gốc khỏi lần thử lại. Tỷ lệ yêu cầu logic thành công đo trải nghiệm người dùng, còn số lượt thử trên mỗi yêu cầu và tỷ lệ thành công ngay lần đầu cho thấy chi phí phụ thuộc đang tăng dù kết quả cuối vẫn xanh.',
     title: 'Ba tầng cùng thử lại',
@@ -136,6 +151,7 @@ export const cards = [
   },
   {
     id: 'micro-readiness', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'Kubernetes · Liveness, readiness và startup probes', url: 'https://kubernetes.io/docs/concepts/workloads/pods/probes/' },
     followup: 'Khi thay phiên bản, readiness đã chuyển sang false. Các request đang xử lý trong pod cần được đối xử thế nào?',
     followupAnswer: 'Tôi dành thời gian drain cho request đang chạy, tính cả độ trễ cập nhật route ở load balancer. Ứng dụng xử lý tín hiệu dừng, ngừng nhận công việc mới và chờ phần đang làm đến một hạn cuối trước khi kết thúc.',
     title: 'Pod còn sống nhưng chưa nhận được traffic',
@@ -145,6 +161,7 @@ export const cards = [
   },
   {
     id: 'micro-contract', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'Google AIP-180 · Backwards compatibility', url: 'https://google.aip.dev/180' },
     followup: 'amount bắt đầu tính bằng đơn vị nhỏ nhất của tiền tệ, còn total dùng số thập phân. Nhân 100 cho mọi giao dịch có ổn không?',
     followupAnswer: 'Số chữ số thập phân quy ước phụ thuộc loại tiền và hợp đồng với đối tác. Tôi gắn currency cùng amount, ghi rõ đơn vị và dùng bộ quy đổi đã thống nhất. Test dữ liệu mẫu phải có cả loại tiền không dùng hai chữ số thập phân.',
     title: 'Đổi tên trường khi còn client cũ',
@@ -154,6 +171,7 @@ export const cards = [
   },
   {
     id: 'micro-tracing', track: 'micro', level: 'Nền tảng',
+    reading: { title: 'OpenTelemetry · Traces', url: 'https://opentelemetry.io/docs/concepts/signals/traces/' },
     followup: 'Nếu hệ thống chỉ lưu ngẫu nhiên 1% trace thì bạn làm gì để giữ được đủ mẫu chậm?',
     followupAnswer: 'Tôi cân nhắc tail sampling để quyết định giữ trace sau khi biết độ trễ hoặc lỗi, vẫn giữ một phần mẫu thường để so sánh. Tôi giới hạn bộ nhớ, thời gian đợi span và chi phí thu thập, còn phân vị độ trễ toàn hệ thống lấy từ histogram metrics.',
     title: 'Tìm 800 ms bị mất ở đâu',
@@ -163,6 +181,7 @@ export const cards = [
   },
   {
     id: 'micro-idempotency', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Stripe · Idempotent requests', url: 'https://docs.stripe.com/api/idempotent_requests' },
     followup: 'Bản ghi idempotency hết hạn sau một ngày nhưng thiết bị có thể gửi lại yêu cầu sau ba ngày. Điều gì xảy ra?',
     followupAnswer: 'Một lần gửi lại muộn có thể được coi là giao dịch mới. Tôi căn thời gian lưu theo cửa sổ gửi lại thực tế và quy tắc của nhà cung cấp, đồng thời dùng mã thanh toán nghiệp vụ ổn định để đối chiếu dài hạn khi tác động tài chính kéo dài hơn TTL.',
     title: 'Thanh toán lại sau khi mất phản hồi',
@@ -172,6 +191,7 @@ export const cards = [
   },
   {
     id: 'micro-outbox', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Microservices Patterns · Transactional outbox', url: 'https://microservices.io/patterns/data/transactional-outbox.html' },
     followup: 'Nếu broker ngừng hoạt động hai giờ, order service vẫn tạo đơn. Bạn cảnh báo và dọn outbox theo chỉ số nào?',
     followupAnswer: 'Tôi theo dõi số hàng chưa phát, tuổi của hàng chưa phát lâu nhất và tốc độ relay bắt kịp backlog. Tôi lưu đủ dung lượng cho khoảng gián đoạn dự kiến. Chính sách dọn chỉ áp dụng với hàng đã xử lý theo mốc xác nhận đáng tin và thời hạn lưu cần thiết.',
     title: 'Đơn đã tạo nhưng sự kiện chưa phát',
@@ -181,6 +201,7 @@ export const cards = [
   },
   {
     id: 'micro-saga', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Microservices Patterns · Saga', url: 'https://microservices.io/patterns/data/saga.html' },
     followup: 'Lệnh nhả chỗ cũ đến sau khi cùng ghế đã được đặt cho một khách khác. Consumer kiểm tra điều gì?',
     followupAnswer: 'Lệnh phải chứa reservation ID hoặc phiên bản của lần giữ cụ thể. Tôi chỉ chuyển trạng thái khi ghế vẫn thuộc đúng reservation và đang ở trạng thái cho phép nhả. Lệnh cũ đã hoàn tất hoặc không còn phù hợp được ghi nhận theo chính sách idempotency.',
     title: 'Đã giữ hàng nhưng thanh toán thất bại',
@@ -190,6 +211,7 @@ export const cards = [
   },
   {
     id: 'micro-ordering', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Apache Kafka · Events, topics và partitions', url: 'https://kafka.apache.org/intro/' },
     followup: 'Bản tin cũ nằm trong dead-letter queue một tuần. Khi replay vào projection hiện đã ở phiên bản 20, bạn làm gì?',
     followupAnswer: 'Tôi đọc loại sự kiện và trạng thái xử lý theo event ID. Với projection snapshot chỉ cần ảnh mới nhất, bản cũ có thể được ghi nhận là đã vượt qua. Với hiệu ứng nghiệp vụ chưa từng thực hiện, tôi phục hồi qua luồng xử lý có đối soát và dedup cho hiệu ứng đó.',
     title: 'Sự kiện phiên bản 8 đến trước phiên bản 7',
@@ -199,6 +221,7 @@ export const cards = [
   },
   {
     id: 'micro-breaker', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Azure Architecture Center · Circuit breaker', url: 'https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker' },
     followup: 'Nếu mỗi instance tự mở breaker riêng, sau khi scale từ 2 lên 40 instance thì lúc half-open có thể có vấn đề gì?',
     followupAnswer: 'Số probe toàn cụm có thể tăng theo số instance và dồn tải vào dịch vụ vừa phục hồi. Tôi tính giới hạn probe theo tổng tải phụ thuộc chịu được, thêm độ lệch thời điểm thử và theo dõi tỷ lệ probe thành công khi mở lại lưu lượng.',
     title: 'Gợi ý sản phẩm kéo sập thanh toán',
@@ -208,6 +231,7 @@ export const cards = [
   },
   {
     id: 'micro-backfill', track: 'micro', level: 'Chuyên sâu',
+    reading: { title: 'Debezium · PostgreSQL connector', url: 'https://debezium.io/documentation/reference/stable/connectors/postgresql.html' },
     followup: 'Trong lúc backfill, một đơn bị xóa nhưng bản snapshot cũ của nó đến projection sau sự kiện xóa. Làm sao tránh đơn xuất hiện trở lại?',
     followupAnswer: 'Tôi mang theo phiên bản hoặc vị trí thay đổi và lưu dấu xóa đủ lâu để bản cũ không ghi đè được. Có thể tách bảng staging cho snapshot rồi phát lại toàn bộ thay đổi từ mốc snapshot theo thứ tự trước khi chuyển đọc.',
     title: 'Bổ sung mô hình đọc khi hệ thống đang chạy',

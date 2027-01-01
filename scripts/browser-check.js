@@ -48,6 +48,7 @@ try {
 
   for (let i = 0; i < 3; i++) {
     assert.equal(await field('model').textContent(), '');
+    assert.equal(await field('reading').getAttribute('href'), null);
     assert.equal(await field('subject').innerText(), 'Microservices');
     await field('draft').fill('   ');
     assert.ok(await field('submit').isDisabled());
@@ -60,9 +61,12 @@ try {
     await field('submit').click();
     await field('feedback').waitFor();
     assert.equal(await field('criteria').locator('li').count(), 3);
+    assert.ok((await field('reading').getAttribute('href')).startsWith('https://'));
+    await field('criteria').getByRole('checkbox').first().check();
     if (i === 0) {
       await page.reload();
       await field('feedback').waitFor();
+      assert.ok(await field('criteria').getByRole('checkbox').first().isChecked());
       assert.equal(await field('draft').getAttribute('readonly'), '');
       await field('deeper').locator('summary').click();
       assert.ok(await field('extra-submit').isDisabled());
@@ -128,6 +132,20 @@ try {
   await fresh.locator('#backup-file').setInputFiles(backup);
   await fresh.locator('#preview').waitFor();
   assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+0/);
+  // A quota failure on the second key must leave both keys as they were.
+  await fresh.evaluate(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'daily-forge-quiz-v1') {
+        Storage.prototype.setItem = setItem;
+        throw new DOMException('Full', 'QuotaExceededError');
+      }
+      return setItem.call(this, key, value);
+    };
+  });
+  await fresh.locator('#restore').click();
+  assert.match(await fresh.locator('#data-status').innerText(), /không thể lưu/);
+  assert.equal(await fresh.evaluate(() => localStorage.getItem('daily-forge-progress-v1')), null);
   await fresh.locator('#restore').click();
   assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+3/);
   await checkAccessibility(fresh);
