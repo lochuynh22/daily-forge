@@ -6,12 +6,27 @@
 <meta name="theme-color" content="#122b29">
 <title>Daily Forge · Lộ trình kỹ sư phần mềm</title>
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./quiz.css">
 </head>
 <body>
-<header><a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> Daily Forge</a><span class="mast">SỔ TAY KỸ SƯ</span></header>
+<a class="skip-link" href="#lesson">Đến bài học</a>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> Daily Forge</a><nav class="site-nav" aria-label="Điều hướng chính"><a href="./" aria-current="page">Lộ trình</a><a href="./quiz.html">Quiz phỏng vấn</a></nav></header>
 <main>
 <section class="intro"><div><div class="eyebrow">LỘ TRÌNH / 06 TUẦN</div><h1>Luyện nghề mỗi ngày<span>.</span></h1><p>42 buổi thực hành thuật toán, Java backend và phát triển web.</p></div><div class="stat"><strong id="count">0 / 42</strong><span>buổi đã hoàn thành</span><progress id="meter" max="42" value="0" aria-label="Tiến độ lộ trình"></progress></div></section>
 <div class="layout">
 <aside><h2>Lịch luyện tập</h2><label for="track">Chủ đề</label><select id="track"><option value="">Tất cả chủ đề</option><option value="algo">Thuật toán</option><option value="java">Java backend</option><option value="web">Full-stack</option></select><button class="resume" id="resume">Đến buổi cần học ↗</button><nav id="schedule" aria-label="Các buổi học"></nav></aside>
-<article id="lesson" tabindex="-1"><div class="meta"><span id="day"></span><span id="category"></span></div><h2 id="title"></h2><p id="concept"></p><section class="exercise"><h3>Bài thực hành</h3><p id="exercise"></p></section><section><h3>Câu hỏi phỏng vấn</h3><p id="question"></p><details id="solution"><summary>Xem gợi ý trả lời</summary><p id="answer"></p></details></section><section><label for="note">Ghi chú của bạn</label><textarea id="note" rows="4" placeholder="Ghi lại cách giải, lỗi đã gặp hoặc điều cần ôn…"></textarea><small id="save" role="status"></small></section><div class="actions"><button id="complete"></button><button id="next" class="secondary">Buổi tiếp theo →</button></div></article>
+<article id="lesson" tabindex="-1">
+  <div class="meta"><span id="day"></span><span id="category"></span></div>
+  <h2 id="title"></h2><p id="concept"></p>
+  <section class="exercise"><h3>Bài thực hành</h3><p id="exercise"></p></section>
+  <section class="lesson-interview">
+    <h3>Câu hỏi phỏng vấn</h3><p id="question"></p>
+    <label for="reply">Bạn sẽ trả lời thế nào?</label>
+    <textarea id="reply" rows="3"></textarea>
+    <button id="reveal" class="secondary" disabled>Xem gợi ý sau khi trả lời</button>
+    <p id="answer" hidden></p>
+  </section>
+  <section><label for="note">Ghi chú của bạn</label><textarea id="note" rows="4" placeholder="Ghi lại cách giải, lỗi đã gặp hoặc điều cần ôn…"></textarea><small id="save" role="status"></small></section>
+  <div class="actions"><button id="complete"></button><button id="next" class="secondary">Buổi tiếp theo →</button></div>
+</article>
 </div></main><script type="module" src="./app.js"></script></body></html>

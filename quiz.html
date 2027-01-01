@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b29">
+  <title>Quiz phỏng vấn · Daily Forge</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./quiz.css">
+</head>
+<body class="quiz-page">
+<a class="skip-link" href="#quiz-card">Đến phần luyện trả lời</a>
+<header>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> Daily Forge</a>
+  <nav class="site-nav" aria-label="Điều hướng chính"><a href="./">Lộ trình</a><a href="./quiz.html" aria-current="page">Quiz phỏng vấn</a></nav>
+</header>
+<main class="quiz-main">
+  <section class="quiz-hero">
+    <div><div class="quiz-kicker">JAVA BACKEND / MICROSERVICES</div>
+    <h1>Phòng phỏng vấn<span>.</span></h1>
+    <p>Viết cách bạn xử lý tình huống, đối chiếu với đáp án rồi chọn câu cần ôn lại.</p></div>
+    <div class="quiz-stats" aria-label="Kết quả tự đánh giá">
+      <div><strong id="seen">0</strong><span>đã luyện</span></div>
+      <div><strong id="known">0</strong><span>đã nắm</span></div>
+      <div><strong id="again">0</strong><span>cần ôn</span></div>
+    </div>
+  </section>
+  <div class="quiz-grid">
+    <aside class="quiz-controls">
+      <h2 id="settings-title">Thiết lập phiên</h2>
+      <form id="settings">
+        <label for="track">Chủ đề</label>
+        <select id="track"><option value="all">Cả hai chủ đề</option><option value="java">Java backend</option><option value="micro">Microservices</option></select>
+        <label for="mode">Cách luyện</label>
+        <select id="mode"><option value="mix">Ưu tiên câu chưa gặp</option><option value="review">Chỉ ôn câu còn vướng</option><option value="due">Ôn theo lịch hôm nay</option></select>
+        <label for="difficulty">Độ khó</label>
+        <select id="difficulty"><option value="all">Mọi cấp độ</option><option>Nền tảng</option><option>Chuyên sâu</option></select>
+        <label for="size">Số câu mỗi phiên</label>
+        <select id="size"><option value="3">3 câu</option><option value="5" selected>5 câu</option><option value="10">10 câu</option></select>
+        <button id="start">Bắt đầu luyện →</button>
+      </form>
+      <p id="pool" aria-live="polite"></p>
+      <button type="button" id="stop" class="secondary" hidden>Kết thúc phiên sớm</button>
+      <button type="button" id="export" class="secondary" hidden>Tải sổ ôn tập (.md)</button>
+      <p id="storage-status" role="status"></p>
+    </aside>
+    <article class="quiz-card" id="quiz-card" tabindex="-1">
+      <div id="welcome"><div class="quiz-meta">CÁCH LUYỆN</div>
+        <h2>Đến lượt bạn trả lời.</h2>
+        <ol><li>Chọn chủ đề và số câu phù hợp với thời gian hôm nay.</li><li>Viết câu trả lời như khi nói với người phỏng vấn. Bản nháp tự lưu khi bạn gõ.</li><li>Đối chiếu từng ý rồi tự đánh giá. Những câu còn vướng sẽ vào danh sách ôn.</li></ol>
+      </div>
+      <div id="session" hidden>
+        <div class="quiz-meta"><span id="position"></span> · <span id="subject"></span> · <span id="level"></span></div>
+        <progress id="round-progress" value="0" max="1" aria-label="Số câu đã tự đánh giá trong phiên"></progress>
+        <h2 id="card-title"></h2><p class="quiz-prompt" id="prompt"></p>
+        <form id="answer-form" class="quiz-answer">
+          <label for="draft">Câu trả lời của bạn</label>
+          <textarea id="draft" rows="6" placeholder="Bạn sẽ kiểm tra điều gì trước? Bạn chọn giải pháp nào, và vì sao?"></textarea>
+          <button id="submit" disabled>Chốt câu trả lời và xem đáp án</button>
+        </form>
+        <section class="quiz-feedback" id="feedback" hidden aria-labelledby="feedback-title">
+          <h3 id="feedback-title" tabindex="-1">Đáp án tham khảo</h3>
+          <p id="model"></p><h3>Các ý để tự đối chiếu</h3><ul id="criteria"></ul>
+          <details id="previous" hidden><summary>So với lần trả lời trước</summary><p id="old-answer"></p></details>
+          <div class="quiz-rating"><button id="retry" class="secondary">Cần ôn lại</button><button id="master">Đã nắm vững</button></div>
+        </section>
+      </div>
+      <div id="summary" class="quiz-summary" hidden><div class="quiz-meta">KẾT QUẢ PHIÊN</div><h2>Đã hoàn thành phiên luyện.</h2><p id="result"></p><ul id="results"></ul><button id="review" class="secondary">Luyện lại câu còn vướng</button></div>
+    </article>
+  </div>
+</main>
+<script type="module" src="./quiz.js"></script>
+</body></html>

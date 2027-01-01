@@ -31,12 +31,7 @@ function choose(day, focus = true) {
   if (focus) el('lesson').focus();
 }
 
-function render() {
-  const visible = visibleDays();
-  const completed = days.filter(day => progress[day.id]?.done).length;
-  el('count').textContent = completed + ' / ' + days.length;
-  el('meter').value = completed;
-  el('schedule').replaceChildren(...visible.map(day => {
+function lessonButton(day) {
     const button = document.createElement('button');
     const number = document.createElement('span');
     number.className = 'num';
@@ -45,10 +40,39 @@ function render() {
     if (day === active) button.setAttribute('aria-current', 'step');
     button.onclick = () => choose(day);
     return button;
-  }));
+}
+
+function renderSchedule(visible) {
+  const weeks = new Map();
+  for (const day of visible) {
+    const week = Math.ceil(day.number / 7);
+    if (!weeks.has(week)) weeks.set(week, []);
+    weeks.get(week).push(day);
+  }
+  const sections = [];
+  for (const [week, lessons] of weeks) {
+    const section = document.createElement('details');
+    const summary = document.createElement('summary');
+    const count = document.createElement('small');
+    const completed = lessons.filter(day => progress[day.id]?.done).length;
+    count.textContent = completed + ' / ' + lessons.length + ' buổi';
+    summary.append('Tuần ' + week, count);
+    section.open = lessons.includes(active);
+    section.append(summary, ...lessons.map(lessonButton));
+    sections.push(section);
+  }
+  el('schedule').replaceChildren(...sections);
+}
+
+function render() {
+  const visible = visibleDays();
+  const completed = days.filter(day => progress[day.id]?.done).length;
+  el('count').textContent = completed + ' / ' + days.length;
+  el('meter').value = completed;
+  renderSchedule(visible);
   el('day').textContent = 'TUẦN ' + Math.ceil(active.number / 7) + ' / BUỔI ' + active.number;
   el('category').textContent = tracks[active.track];
-  for (const [id, key] of Object.entries({ title:'title', concept:'lesson', exercise:'exercise', question:'question', answer:'answer' })) {
+  for (const [id, key] of Object.entries({ title:'title', concept:'lesson', exercise:'exercise', question:'question' })) {
     el(id).textContent = active[key];
   }
   if (active.link) {
@@ -59,18 +83,37 @@ function render() {
     link.rel = 'noopener';
     el('exercise').append(document.createElement('br'), link);
   }
-  el('solution').open = false;
+  el('reply').value = progress[active.id]?.reply || '';
+  renderLessonAnswer();
   el('note').value = progress[active.id]?.note || '';
   el('save').textContent = storageMessage;
   el('complete').textContent = progress[active.id]?.done ? '✓ Đã học · đánh dấu học lại' : 'Đánh dấu đã học';
   el('next').disabled = visible.at(-1) === active;
 }
+function renderLessonAnswer() {
+  const revealed = Boolean(progress[active.id]?.revealed && el('reply').value.trim());
+  el('answer').hidden = !revealed;
+  el('answer').textContent = revealed ? active.answer : '';
+  el('reveal').disabled = !el('reply').value.trim();
+  el('reveal').setAttribute('aria-expanded', String(revealed));
+  el('reveal').textContent = revealed ? 'Ẩn gợi ý' : 'Xem gợi ý sau khi trả lời';
+}
+el('reveal').setAttribute('aria-controls', 'answer');
+el('reply').oninput = () => {
+  save({ reply: el('reply').value, revealed: false });
+  renderLessonAnswer();
+};
+el('reveal').onclick = () => {
+  save({ revealed: !progress[active.id]?.revealed && Boolean(el('reply').value.trim()) });
+  renderLessonAnswer();
+};
 el('note').oninput = () => save({ note:el('note').value });
 el('complete').onclick = () => { save({ done:!progress[active.id]?.done }); render(); };
 el('next').onclick = () => { const list = visibleDays(); choose(list[list.indexOf(active) + 1]); };
 el('resume').onclick = () => choose(nextLesson(visibleDays(), progress));
 el('track').onchange = () => choose(nextLesson(visibleDays(), progress), false);
 window.addEventListener('hashchange', () => {
+  if (location.hash === '#lesson') return;
   el('track').value = '';
   choose(findHash() || nextLesson(days, progress));
 });

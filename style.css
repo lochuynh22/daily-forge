@@ -1,5 +1,7 @@
 * { box-sizing: border-box }
-:root { color-scheme: light; --ink:#122b29; --paper:#f6f5ed; --line:#ced2c6; --green:#216953; --lime:#d4f783 }
+.skip-link { position:absolute; left:1rem; top:0; transform:translateY(-120%); z-index:2; background:white; color:#122b29; padding:10px 14px }
+.skip-link:focus { transform:translateY(0) }
+:root { color-scheme: light; --ink:#122b29; --paper:#f6f5ed; --line:#ced2c6; --green:#216953; --lime:#d4f783; --serif:Cambria,"Times New Roman",serif }
 body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif }
 header { background:var(--ink); color:white; height:66px; display:flex; align-items:center; justify-content:space-between; padding:0 max(5vw,20px) }
 .brand { color:white; text-decoration:none; font-size:22px; font-weight:750; letter-spacing:-1px }
@@ -8,10 +10,10 @@ header { background:var(--ink); color:white; height:66px; display:flex; align-it
 main { width:min(1220px,90%); margin:auto auto 5rem }
 .intro { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:48px 0 38px; border-bottom:1px solid var(--line) }
 h1,h2,h3,p { margin:0 }
-h1 { font:600 clamp(38px,5vw,72px)/1.16 Georgia,serif; letter-spacing:-.055em; margin:10px 0 }
+h1 { font:600 clamp(38px,5vw,72px)/1.16 var(--serif); letter-spacing:-.035em; margin:10px 0 }
 h1 span,.eyebrow { color:var(--green) }
 .stat { flex:none; min-width:165px; display:grid; gap:2px }
-.stat strong { font:600 36px/1.2 Georgia,serif }
+.stat strong { font:600 36px/1.2 var(--serif) }
 .stat span,small { color:#506258; font-size:13px }
 progress { width:100%; height:8px; accent-color:var(--green) }
 .layout { display:grid; grid-template-columns:minmax(220px,30%) 1fr; gap:clamp(20px,3vw,55px); align-items:start; margin-top:30px }
@@ -30,14 +32,21 @@ nav { max-height:65vh; overflow:auto; border-top:1px solid var(--line) }
 nav button { text-align:left; border-radius:0; display:flex; align-items:baseline; gap:12px; width:100%; border-bottom:1px solid var(--line); background:transparent; color:var(--ink); font-size:14px }
 nav button[aria-current="step"] { background:#deebce; border-left:3px solid var(--green) }
 .num { font-family:monospace; color:var(--green); min-width:2em }
+#schedule details { margin:0; border-bottom:1px solid var(--line) }
+#schedule summary { padding:10px 9px; font-size:.88rem }
+#schedule summary small { float:right; font-weight:500 }
+#schedule details[open] summary { background:#eef0e7 }
 article { background:#fffef9; border:1px solid var(--line); border-top:5px solid var(--ink); border-radius:10px; padding:clamp(18px,3vw,45px) }
 .meta { display:flex; gap:12px; align-items:center; color:var(--green) }
 #category { background:#eaf0de; padding:4px 8px; border-radius:4px }
-article h2 { font:600 clamp(28px,3.6vw,48px)/1.2 Georgia,serif; letter-spacing:-.035em; margin:16px 0 }
+article h2 { font:600 clamp(28px,3.6vw,48px)/1.2 var(--serif); letter-spacing:-.025em; margin:16px 0 }
 article section { margin-top:25px }
 article p { white-space:pre-line; overflow-wrap:anywhere }
 h3 { font-size:18px; margin-bottom:6px }
 .exercise { background:#f2f4e8; border-left:3px solid #8aab56; padding:15px 20px }
+.lesson-interview label { margin-top:12px; font-size:.92rem }
+.lesson-interview button { border:1px solid var(--line); margin:4px 0 }
+.lesson-interview #answer { margin-top:10px; padding:14px 18px; background:#f0f5e5; border-radius:7px }
 details { margin-top:10px }
 summary { color:var(--green); font-weight:650 }
 details p { padding:10px 0 }
