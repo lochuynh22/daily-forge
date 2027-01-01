@@ -18,6 +18,8 @@ Ghi chú và tiến độ nằm trong bộ nhớ cục bộ của trình duyệt
 
 Chọn phiên 3, 5 hoặc 10 câu trong 24 tình huống. Có thể lọc theo chủ đề và độ khó. Viết câu trả lời rồi chốt để mở đáp án cùng ba tiêu chí đối chiếu. Khi luyện lại, bạn có thể so với chính câu trả lời trước. Tải **Sổ ôn tập (.md)** để đọc lại các câu đã đánh giá.
 
+Chọn **Luyện câu hôm nay** để bắt đầu ngay với một tình huống. Câu hỏi đổi theo ngày trên thiết bị và luân phiên giữa Java và microservices. Nút sao chép sau phần đáp án tạo liên kết tới đề bài để bạn bè tự luyện.
+
 Chọn **Chỉ ôn câu còn vướng** để làm lại ngay. Chế độ **Ôn theo lịch hôm nay** lấy cả câu đến hạn và quá hạn theo ngày trên thiết bị. Lần đầu mỗi câu hẹn ôn vào ngày kế tiếp. Tự đánh giá đã nắm vào đúng hạn hoặc muộn hơn sẽ tăng khoảng cách lần lượt lên 3, 7, 14 rồi 30 ngày. Chọn **Cần ôn lại** đặt lịch về ngày mai. Bản nháp, đáp án đã chốt và vị trí trong phiên tự khôi phục khi mở lại trên cùng trình duyệt.
 
 Mỗi tình huống có thêm một câu hỏi đào sâu. Bạn có thể thử trả lời câu này sau khi chốt câu chính. Trang [Sao lưu tiến độ](https://lochuynh22.github.io/daily-forge/data.html) cho phép tải toàn bộ tiến độ bài học và quiz, kể cả phiên đang viết, rồi khôi phục trên trình duyệt khác. Khi nhập tệp, trang hiển thị số liệu để bạn kiểm tra và cho phép hoàn tác trong cùng trang.

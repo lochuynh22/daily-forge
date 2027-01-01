@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cards } from './cards.js';
-import { calendarDay, createRound, eligibleCards, normalizeQuiz, rateAnswer } from './quiz-engine.js';
+import { calendarDay, createRound, eligibleCards, normalizeQuiz, questionOfTheDay, rateAnswer } from './quiz-engine.js';
 import { buildNotebook } from './notebook.js';
 import { normalizeProgress } from './progress.js';
 import { days } from './plan.js';
@@ -27,6 +27,14 @@ test('review uses local calendar days across month and year boundaries', () => {
   const before = calendarDay(new Date(2026, 11, 31, 23, 59));
   const after = calendarDay(new Date(2027, 0, 1, 0, 1));
   assert.equal(after - before, 1);
+});
+
+test('daily warm-up alternates topics and covers all cards once per cycle', () => {
+  const cycle = Array.from({length:24}, (_, i) => questionOfTheDay(cards, 100+i));
+  assert.equal(new Set(cycle.map(card => card.id)).size, 24);
+  assert.ok(cycle.slice(1).every((card, i) => card.track !== cycle[i].track));
+  assert.equal(questionOfTheDay(cards, 100), questionOfTheDay(cards, 124));
+  assert.equal(questionOfTheDay([], 100), null);
 });
 
 test('correct recall increases the interval only on or after the due date, a miss resets it', () => {

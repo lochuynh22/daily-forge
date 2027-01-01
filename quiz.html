@@ -22,7 +22,8 @@
   <section class="quiz-hero">
     <div><div class="quiz-kicker">JAVA BACKEND / MICROSERVICES</div>
     <h1>Phòng phỏng vấn<span>.</span></h1>
-    <p>Viết cách bạn xử lý tình huống, đối chiếu với đáp án rồi chọn câu cần ôn lại.</p></div>
+    <p>Viết cách bạn xử lý tình huống, đối chiếu với đáp án rồi chọn câu cần ôn lại.</p>
+    <button type="button" id="daily" class="daily-start" hidden>Luyện câu hôm nay →</button></div>
     <div class="quiz-stats" aria-label="Kết quả tự đánh giá">
       <div><strong id="seen">0</strong><span>đã luyện</span></div>
       <div><strong id="known">0</strong><span>đã nắm</span></div>
@@ -84,6 +85,8 @@
           </fieldset>
           <p><a id="reading" target="_blank" rel="noopener noreferrer"></a></p>
           <p><a id="related-lesson" hidden>Ôn bài thực hành liên quan trong lộ trình →</a></p>
+          <button type="button" id="copy-question" class="secondary">Sao chép liên kết câu hỏi</button>
+          <p id="copy-status" role="status"></p>
           <details id="previous" hidden><summary>So với lần trả lời trước</summary><p id="old-answer"></p></details>
           <details id="deeper">
             <summary>Luyện thêm câu hỏi đào sâu</summary>

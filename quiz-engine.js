@@ -29,6 +29,16 @@ export function calendarDay(date = new Date()) {
   return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
 }
 
+// Alternate the two topics over the 24-day cycle using the same question on a given local date.
+export function questionOfTheDay(cards, day = calendarDay()) {
+  const tracks = ['java', 'micro'].map(track => cards.filter(card => card.track === track));
+  const cycle = [];
+  for (let i = 0; i < Math.max(...tracks.map(group => group.length)); i++) {
+    for (const group of tracks) if (group[i]) cycle.push(group[i]);
+  }
+  return cycle.length ? cycle[((day % cycle.length) + cycle.length) % cycle.length] : null;
+}
+
 export function eligibleCards(cards, records, {track = 'all', mode = 'mix', level = 'all', today = calendarDay()} = {}) {
   return cards.filter(card => {
     if (track !== 'all' && card.track !== track || level !== 'all' && card.level !== level) return false;

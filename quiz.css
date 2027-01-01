@@ -47,6 +47,9 @@
 
 .quiz-hero h1 { max-width: 19ch; margin: 12px 0; text-wrap: balance; }
 .quiz-hero p { max-width: 60ch; color: var(--muted); }
+.daily-start { border:1px solid var(--green); margin-top:12px; padding:8px 13px; background:transparent; color:var(--green); text-align:left }
+#copy-status { overflow-wrap:anywhere }
+#copy-status:empty { display:none }
 .quiz-stats {
   display: flex;
   align-items: stretch;

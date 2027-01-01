@@ -1,5 +1,5 @@
 import { cards } from './cards.js';
-import { createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer } from './quiz-engine.js';
+import { createRound, eligibleCards, normalizeQuiz, submitAnswer, rateAnswer, questionOfTheDay } from './quiz-engine.js';
 import { buildNotebook } from './notebook.js';
 import { renderFeedback, renderQuestion, renderResults } from './quiz-view.js';
 import { interviewJournal } from './journal.js';
@@ -10,6 +10,7 @@ const key = 'daily-forge-quiz-v1';
 const settingsKey = 'daily-forge-quiz-settings-v1';
 const filters = ['track', 'mode', 'size', 'difficulty'];
 const byId = new Map(cards.map(card => [card.id, card]));
+const linkedCard = byId.get(new URLSearchParams(location.search).get('question'));
 let state = normalizeQuiz(null, cards);
 const renderJournal = interviewJournal(cards, () => state.records, begin);
 const renderClock = practiceClock(() => state.round, persist);
@@ -64,6 +65,9 @@ function render(focus = false) {
   renderJournal(active);
   renderClock();
   updateSettings(active);
+  el('daily').hidden = active && (!linkedCard || linkedCard.id === round.ids[round.index]);
+  el('daily').textContent = linkedCard ? 'Luyện câu được chia sẻ · ' + linkedCard.title + ' →' : 'Luyện câu hôm nay →';
+  el('copy-status').textContent = '';
   el('welcome').hidden = Boolean(round);
   el('session').hidden = !active;
   el('summary').hidden = !round || active;
@@ -81,6 +85,27 @@ function begin(ids) {
   persist();
   render(true);
 }
+el('daily').onclick = () => {
+  const round = state.round;
+  if (round && round.index < round.ids.length &&
+      !confirm('Mở câu được chia sẻ và kết thúc phiên đang luyện? Các câu đã đánh giá vẫn được lưu.')) return;
+  begin([(linkedCard || questionOfTheDay(cards)).id]);
+};
+el('copy-question').onclick = async () => {
+  const round = state.round;
+  if (!round?.submitted) return;
+  const url = new URL('./quiz.html', location.href);
+  url.searchParams.set('question', round.ids[round.index]);
+  try {
+    await navigator.clipboard.writeText(url.href);
+    el('copy-status').textContent = 'Đã sao chép liên kết câu hỏi.';
+  } catch {
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.textContent = url.href;
+    el('copy-status').replaceChildren('Liên kết để sao chép: ', link);
+  }
+};
 el('settings').onchange = () => {
   updateSettings(false);
   try {

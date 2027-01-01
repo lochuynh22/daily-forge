@@ -170,6 +170,13 @@ try {
   await fresh.locator('#undo').click();
   assert.match(await fresh.locator('#current-counts').innerText(), /Câu đã tự đánh giá\s+0/);
   await secondTab.waitForFunction(() => document.getElementById('seen').textContent === '0');
+  await secondTab.goto(base + '/quiz.html?question=java-money');
+  await secondTab.locator('#daily').click();
+  assert.equal(await secondTab.locator('#card-title').innerText(), 'Đối soát hai số tiền bằng nhau');
+  assert.equal(await secondTab.locator('#position').innerText(), 'CÂU 1 / 1');
+  assert.equal(await secondTab.locator('#model').textContent(), '');
+  secondTab.once('dialog', dialog => dialog.accept());
+  await secondTab.locator('#stop').click();
   await fresh.locator('#offline-save').click();
   await fresh.getByRole('button', {name:'Cập nhật bộ bài ngoại tuyến'}).waitFor();
   await freshContext.setOffline(true);
@@ -178,7 +185,7 @@ try {
   await secondTab.reload();
   assert.equal(await secondTab.locator('#note').inputValue(), 'Ghi chú khi không có mạng');
   await secondTab.getByRole('link', {name:'Quiz phỏng vấn'}).click();
-  await secondTab.locator('#start').click();
+  await secondTab.locator('#daily').click();
   await secondTab.locator('#draft').fill('Tôi đang luyện ngoại tuyến.');
   await secondTab.locator('#submit').click();
   assert.ok(await secondTab.locator('#model').innerText());
