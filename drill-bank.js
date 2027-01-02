@@ -13,4 +13,5 @@ export const drills = [
   {"id": "pool-4", "topic": "pool", "title": "Lấp đầy đúng sức chứa", "input": "Pool 3 · + + +", "answer": 0, "why": "Ba kết nối đáp ứng đúng ba lượt."},
   {"id": "pool-5", "topic": "pool", "title": "Quá tải kéo dài", "input": "Pool 2 · + + + +", "answer": 2, "why": "Hai lượt đầu thành công, hai lượt sau thất bại."},
   {"id": "pool-6", "topic": "pool", "title": "Giải phóng rồi quá tải lại", "input": "Pool 2 · + + + − + +", "answer": 2, "why": "Lượt lấy thứ ba và lượt cuối thất bại."},
+  {"id": "pool-7", "topic": "pool", "title": "Pool chưa cấp kết nối", "input": "Pool 0 · + +", "answer": 2, "why": "Cả hai lượt đều không có chỗ."},
 ];
