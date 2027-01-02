@@ -858,4 +858,5 @@ export const traceCases = [
   ["average", 0, 2, 1],
   ["average", 0, 3, 1],
   ["average", 0, 4, 2],
+  ["average", 0, 7, 3],
 ];
