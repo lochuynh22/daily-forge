@@ -39,4 +39,5 @@ export const drills = [
   {"id": "deadline-6", "topic": "deadline", "title": "Bước đợi hàng đợi", "input": "D = 150 · đã dùng 40 + 35 + 25 · R = 5", "answer": 45, "why": "Ba bước đã dùng 100 mili giây, còn 45 sau dự phòng."},
   {"id": "deadline-7", "topic": "deadline", "title": "Chỉ dư một mili giây", "input": "D = 100 · đã dùng 89 · R = 10", "answer": 1, "why": "100 − 89 − 10 = 1."},
   {"id": "deadline-8", "topic": "deadline", "title": "Dự phòng lớn hơn ngân sách", "input": "D = 30 · đã dùng 0 · R = 50", "answer": 0, "why": "Không thể cấp thời gian cho bước tiếp theo."},
+  {"id": "retry-1", "topic": "retry", "title": "Thành công ngay", "input": "M = 4 · OK, T, T, T", "answer": 1, "why": "Dừng ngay sau OK đầu tiên."},
 ];
