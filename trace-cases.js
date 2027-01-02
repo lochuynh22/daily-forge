@@ -40,4 +40,5 @@ export const traceCases = [
   ["remainder", -2147483648, 4, 0],
   ["remainder", -2147483648, 7, -2],
   ["remainder", -7, 1, 0],
+  ["remainder", -7, 2, -1],
 ];
