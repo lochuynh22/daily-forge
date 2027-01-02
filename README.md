@@ -1,5 +1,7 @@
 # Daily Forge
 
+[Đọc code Java](https://lochuynh22.github.io/daily-forge/traces.html) có 25 biểu thức Java và 35 bộ đầu vào cho mỗi biểu thức. Hãy dự đoán dòng in ra, sau đó thử thay đổi dấu, giá trị biên hoặc khoảng dịch bit. Dùng JDK 21 và chạy `node scripts/verify-traces.js` để kiểm chứng toàn bộ 875 kết quả bằng chính các biểu thức hiển thị trên web.
+
 [Bài tập nhanh](https://lochuynh22.github.io/daily-forge/drills.html) gồm 96 bài tính kết quả từ dữ kiện cụ thể. Mỗi chủ đề có tám tình huống, từ trường hợp thông thường đến các điểm biên. Sau khi nộp số nguyên, bạn có thể đối chiếu lời giải, luyện lại và lưu tiến độ cùng bản sao của lộ trình.
 
 [Học trên web](https://lochuynh22.github.io/daily-forge/)
