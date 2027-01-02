@@ -557,4 +557,5 @@ export const traceCases = [
   ["short", 32767, 1, 32767],
   ["short", 32767, 2, -2],
   ["short", 32767, 3, 32765],
+  ["short", 32767, 4, -4],
 ];
