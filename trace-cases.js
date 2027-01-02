@@ -216,4 +216,5 @@ export const traceCases = [
   ["unsigned", -2147483648, 31, 1],
   ["unsigned", -86, 1, 2147483605],
   ["unsigned", -86, 2, 1073741802],
+  ["unsigned", -86, 5, 134217725],
 ];
