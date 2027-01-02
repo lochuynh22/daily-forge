@@ -609,4 +609,5 @@ export const traceCases = [
   ["sign", -1, 3, -1],
   ["sign", -1, 4, -1],
   ["sign", -1, 7, -1],
+  ["sign", 0, 1, -1],
 ];
