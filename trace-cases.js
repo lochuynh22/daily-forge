@@ -589,4 +589,5 @@ export const traceCases = [
   ["round", 7, 3, 2],
   ["round", 7, 4, 2],
   ["round", 7, 7, 1],
+  ["round", 2147483647, 1, 2147483647],
 ];
