@@ -73,4 +73,5 @@ export const drills = [
   {"id": "version-8", "topic": "version", "title": "Version đứng yên qua nhiều lỗi", "input": "V = 8 · kỳ vọng 6, 7, 8, 8, 9", "answer": 2, "why": "Chỉ lượt mang 8 đầu tiên và lượt 9 thành công."},
   {"id": "window-1", "topic": "window", "title": "Vừa đầy một cửa sổ", "input": "W = 10 · L = 2 · t = 1, 9", "answer": 0, "why": "Hai yêu cầu nằm trong hạn mức 2."},
   {"id": "window-2", "topic": "window", "title": "Quá một yêu cầu", "input": "W = 10 · L = 2 · t = 0, 1, 2", "answer": 1, "why": "Yêu cầu thứ ba vượt hạn mức."},
+  {"id": "window-3", "topic": "window", "title": "Đúng ranh giới", "input": "W = 10 · L = 1 · t = 9, 10", "answer": 0, "why": "Hai thời điểm thuộc hai cửa sổ khác nhau."},
 ];
