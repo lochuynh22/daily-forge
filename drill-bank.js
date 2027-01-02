@@ -27,4 +27,5 @@ export const drills = [
   {"id": "page-2", "topic": "page", "title": "Trang cuối thiếu", "input": "N = 24 · S = 10 · P = 3", "answer": 4, "why": "Bỏ 20 dòng đầu, còn 4."},
   {"id": "page-3", "topic": "page", "title": "Vượt trang cuối", "input": "N = 24 · S = 10 · P = 4", "answer": 0, "why": "Offset 30 đã vượt số dòng."},
   {"id": "page-4", "topic": "page", "title": "Trang cuối đầy", "input": "N = 30 · S = 10 · P = 3", "answer": 10, "why": "Sau 20 dòng đầu vẫn còn đủ 10."},
+  {"id": "page-5", "topic": "page", "title": "Danh sách chưa có dữ liệu", "input": "N = 0 · S = 5 · P = 1", "answer": 0, "why": "Danh sách rỗng trả về 0 dòng."},
 ];
