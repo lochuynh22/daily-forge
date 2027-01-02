@@ -85,4 +85,5 @@ export const drills = [
   {"id": "quorum-4", "topic": "quorum", "title": "Mọi replica đều phản hồi", "input": "Q = 3 · phản hồi 3, 3, 3", "answer": 3, "why": "Cả ba lượt đạt ngưỡng."},
   {"id": "quorum-5", "topic": "quorum", "title": "Lượt lỗi xen kẽ", "input": "Q = 2 · phản hồi 2, 1, 3, 0", "answer": 2, "why": "Lượt có 2 và 3 phản hồi thành công."},
   {"id": "quorum-6", "topic": "quorum", "title": "Không cộng dồn giữa các lượt", "input": "Q = 3 · phản hồi 1, 1, 1", "answer": 0, "why": "Mỗi lượt phải độc lập đạt 3."},
+  {"id": "quorum-7", "topic": "quorum", "title": "Phản hồi vượt mức cần thiết", "input": "Q = 2 · phản hồi 4, 4", "answer": 2, "why": "Mỗi lượt chỉ tính một lần ghi được xác nhận."},
 ];
