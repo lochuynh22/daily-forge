@@ -448,4 +448,5 @@ export const traceCases = [
   ["pop", 85, 2, 5],
   ["pop", 85, 5, 2],
   ["pop", 85, 30, 4],
+  ["pop", 85, 31, 3],
 ];
