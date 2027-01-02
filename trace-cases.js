@@ -759,4 +759,5 @@ export const traceCases = [
   ["grouping", 1, 3, 12],
   ["grouping", 1, 4, 20],
   ["grouping", 1, 7, 56],
+  ["grouping", 7, 1, 8],
 ];
