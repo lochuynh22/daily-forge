@@ -190,4 +190,5 @@ export const traceCases = [
   ["shift", -1, 30, -1],
   ["shift", -1, 31, -1],
   ["shift", 0, 1, 0],
+  ["shift", 0, 2, 0],
 ];
