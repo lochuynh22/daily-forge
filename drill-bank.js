@@ -5,4 +5,5 @@ export const drills = [
   {"id": "stock-4", "topic": "stock", "title": "Hai đơn liên tiếp", "input": "Tồn 10 · mua 3, 4", "answer": 3, "why": "10 − 3 − 4 = 3."},
   {"id": "stock-5", "topic": "stock", "title": "Kho rỗng", "input": "Tồn 0 · mua 1, 1", "answer": 0, "why": "Cả hai đơn đều thiếu hàng."},
   {"id": "stock-6", "topic": "stock", "title": "Chạm ngưỡng ở đơn cuối", "input": "Tồn 9 · mua 4, 5", "answer": 0, "why": "Sau đơn đầu còn 5, vừa đủ cho đơn cuối."},
+  {"id": "stock-7", "topic": "stock", "title": "Đơn giữa bị bỏ qua", "input": "Tồn 8 · mua 3, 6, 2", "answer": 3, "why": "Sau đơn 3 còn 5. Bỏ đơn 6, rồi trừ 2."},
 ];
