@@ -4,4 +4,5 @@ export const traceCases = [
   ["division", -2147483648, 3, -715827882],
   ["division", -2147483648, 4, -536870912],
   ["division", -2147483648, 7, -306783378],
+  ["division", -7, 1, -7],
 ];
