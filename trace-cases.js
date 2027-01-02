@@ -327,4 +327,5 @@ export const traceCases = [
   ["set", -1, 1, -1],
   ["set", -1, 2, -1],
   ["set", -1, 5, -1],
+  ["set", -1, 30, -1],
 ];
