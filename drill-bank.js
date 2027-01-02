@@ -29,4 +29,5 @@ export const drills = [
   {"id": "page-4", "topic": "page", "title": "Trang cuối đầy", "input": "N = 30 · S = 10 · P = 3", "answer": 10, "why": "Sau 20 dòng đầu vẫn còn đủ 10."},
   {"id": "page-5", "topic": "page", "title": "Danh sách chưa có dữ liệu", "input": "N = 0 · S = 5 · P = 1", "answer": 0, "why": "Danh sách rỗng trả về 0 dòng."},
   {"id": "page-6", "topic": "page", "title": "Trang cuối một dòng", "input": "N = 11 · S = 5 · P = 3", "answer": 1, "why": "Hai trang đầu chiếm 10 dòng."},
+  {"id": "page-7", "topic": "page", "title": "Trang lớn hơn danh sách", "input": "N = 3 · S = 50 · P = 1", "answer": 3, "why": "Chỉ có ba dòng để trả."},
 ];
