@@ -3,4 +3,5 @@ export const drills = [
   {"id": "stock-2", "topic": "stock", "title": "Đơn quá lớn", "input": "Tồn 4 · mua 7", "answer": 4, "why": "Đơn 7 bị từ chối toàn bộ."},
   {"id": "stock-3", "topic": "stock", "title": "Đơn nhỏ sau đơn bị từ chối", "input": "Tồn 5 · mua 8, 2", "answer": 3, "why": "Đơn 8 bị từ chối, sau đó trừ 2."},
   {"id": "stock-4", "topic": "stock", "title": "Hai đơn liên tiếp", "input": "Tồn 10 · mua 3, 4", "answer": 3, "why": "10 − 3 − 4 = 3."},
+  {"id": "stock-5", "topic": "stock", "title": "Kho rỗng", "input": "Tồn 0 · mua 1, 1", "answer": 0, "why": "Cả hai đơn đều thiếu hàng."},
 ];
