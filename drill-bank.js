@@ -59,4 +59,5 @@ export const drills = [
   {"id": "dedup-2", "topic": "dedup", "title": "Hai ID cùng nội dung", "input": "A:5, B:5", "answer": 10, "why": "Nội dung giống nhau nhưng ID khác nhau."},
   {"id": "dedup-3", "topic": "dedup", "title": "Lặp không liền nhau", "input": "A:3, B:2, A:3", "answer": 5, "why": "Chỉ hai ID A và B được cộng."},
   {"id": "dedup-4", "topic": "dedup", "title": "ID lặp khác nội dung", "input": "A:2, A:9", "answer": 2, "why": "Theo quy tắc bài, lần đầu thắng."},
+  {"id": "dedup-5", "topic": "dedup", "title": "Sự kiện hoàn điểm", "input": "A:9, B:-4, B:-4", "answer": 5, "why": "Khoản giảm 4 chỉ được áp dụng một lần."},
 ];
