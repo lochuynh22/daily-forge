@@ -64,4 +64,5 @@ export const drills = [
   {"id": "dedup-7", "topic": "dedup", "title": "Một lô phát lại toàn bộ", "input": "A:3, B:4, C:5, A:3, B:4, C:5", "answer": 12, "why": "Ba ID duy nhất cho tổng 3 + 4 + 5."},
   {"id": "dedup-8", "topic": "dedup", "title": "Tất cả giao dịch là giảm điểm", "input": "X:-2, Y:-3, X:-2", "answer": -5, "why": "Hai ID khác nhau có tổng −5."},
   {"id": "version-1", "topic": "version", "title": "Ghi đúng phiên bản", "input": "V = 1 · kỳ vọng 1", "answer": 1, "why": "Yêu cầu khớp version 1."},
+  {"id": "version-2", "topic": "version", "title": "Hai client đọc cùng bản", "input": "V = 3 · kỳ vọng 3, 3", "answer": 1, "why": "Lần đầu tăng lên 4, lần sau dùng version cũ."},
 ];
