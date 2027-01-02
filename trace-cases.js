@@ -507,4 +507,5 @@ export const traceCases = [
   ["byte", -1, 1, 0],
   ["byte", -1, 2, 1],
   ["byte", -1, 3, 2],
+  ["byte", -1, 4, 3],
 ];
