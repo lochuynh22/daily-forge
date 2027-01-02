@@ -81,4 +81,5 @@ export const drills = [
   {"id": "window-8", "topic": "window", "title": "Ba cửa sổ liên tiếp", "input": "W = 3 · L = 2 · t = 0, 1, 2, 3, 6, 7, 8", "answer": 2, "why": "Cửa sổ đầu và cuối đều dư một yêu cầu."},
   {"id": "quorum-1", "topic": "quorum", "title": "Vừa đủ số xác nhận", "input": "Q = 2 · phản hồi 2", "answer": 1, "why": "Hai phản hồi đạt ngưỡng 2."},
   {"id": "quorum-2", "topic": "quorum", "title": "Thiếu một replica", "input": "Q = 3 · phản hồi 2", "answer": 0, "why": "Hai phản hồi chưa đủ 3."},
+  {"id": "quorum-3", "topic": "quorum", "title": "Một replica là đủ", "input": "Q = 1 · phản hồi 0, 1, 2", "answer": 2, "why": "Hai lượt sau có ít nhất một phản hồi."},
 ];
