@@ -24,4 +24,5 @@ export const drills = [
   {"id": "batch-7", "topic": "batch", "title": "Mỗi lần ghi một hàng", "input": "N = 8 · B = 1", "answer": 8, "why": "Mỗi hàng cần một lần ghi."},
   {"id": "batch-8", "topic": "batch", "title": "Nhập dữ liệu lớn", "input": "N = 1001 · B = 128", "answer": 8, "why": "Bảy lô chứa 896 bản ghi, còn 105 bản ghi cho lô cuối."},
   {"id": "page-1", "topic": "page", "title": "Trang đầu đầy", "input": "N = 24 · S = 10 · P = 1", "answer": 10, "why": "Mười dòng đầu nằm trên trang 1."},
+  {"id": "page-2", "topic": "page", "title": "Trang cuối thiếu", "input": "N = 24 · S = 10 · P = 3", "answer": 4, "why": "Bỏ 20 dòng đầu, còn 4."},
 ];
