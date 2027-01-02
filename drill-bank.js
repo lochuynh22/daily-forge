@@ -67,4 +67,5 @@ export const drills = [
   {"id": "version-2", "topic": "version", "title": "Hai client đọc cùng bản", "input": "V = 3 · kỳ vọng 3, 3", "answer": 1, "why": "Lần đầu tăng lên 4, lần sau dùng version cũ."},
   {"id": "version-3", "topic": "version", "title": "Ghi nối tiếp hợp lệ", "input": "V = 5 · kỳ vọng 5, 6, 7", "answer": 3, "why": "Mỗi lượt đều mang đúng version mới nhất."},
   {"id": "version-4", "topic": "version", "title": "Client đi trước server", "input": "V = 2 · kỳ vọng 3, 4", "answer": 0, "why": "Cả hai đều lệch, version vẫn là 2."},
+  {"id": "version-5", "topic": "version", "title": "Tải lại sau xung đột", "input": "V = 4 · kỳ vọng 3, 4, 5", "answer": 2, "why": "Yêu cầu đầu thất bại, hai yêu cầu sau khớp."},
 ];
