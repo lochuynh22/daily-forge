@@ -412,4 +412,5 @@ export const traceCases = [
   ["flip", 85, 1, 87],
   ["flip", 85, 2, 81],
   ["flip", 85, 5, 117],
+  ["flip", 85, 30, 1073741909],
 ];
