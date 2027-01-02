@@ -119,4 +119,5 @@ export const traceCases = [
   ["mod", -1, 3, 2],
   ["mod", -1, 4, 3],
   ["mod", -1, 7, 6],
+  ["mod", 0, 1, 0],
 ];
