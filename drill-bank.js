@@ -62,4 +62,5 @@ export const drills = [
   {"id": "dedup-5", "topic": "dedup", "title": "Sự kiện hoàn điểm", "input": "A:9, B:-4, B:-4", "answer": 5, "why": "Khoản giảm 4 chỉ được áp dụng một lần."},
   {"id": "dedup-6", "topic": "dedup", "title": "Điểm bằng không vẫn ghi nhận", "input": "A:0, A:7, B:1", "answer": 1, "why": "A đã được đánh dấu từ lần đầu dù cộng 0."},
   {"id": "dedup-7", "topic": "dedup", "title": "Một lô phát lại toàn bộ", "input": "A:3, B:4, C:5, A:3, B:4, C:5", "answer": 12, "why": "Ba ID duy nhất cho tổng 3 + 4 + 5."},
+  {"id": "dedup-8", "topic": "dedup", "title": "Tất cả giao dịch là giảm điểm", "input": "X:-2, Y:-3, X:-2", "answer": -5, "why": "Hai ID khác nhau có tổng −5."},
 ];
