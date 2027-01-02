@@ -296,4 +296,5 @@ export const traceCases = [
   ["mask", -1, 31, 1],
   ["mask", 0, 1, 0],
   ["mask", 0, 2, 0],
+  ["mask", 0, 5, 0],
 ];
