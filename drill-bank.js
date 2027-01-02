@@ -35,4 +35,5 @@ export const drills = [
   {"id": "deadline-2", "topic": "deadline", "title": "Qua hai dịch vụ", "input": "D = 300 · đã dùng 70 + 80 · R = 30", "answer": 120, "why": "300 − 150 − 30 = 120."},
   {"id": "deadline-3", "topic": "deadline", "title": "Vừa chạm dự phòng", "input": "D = 100 · đã dùng 85 · R = 15", "answer": 0, "why": "15 mili giây còn lại phải dành hết để trả kết quả."},
   {"id": "deadline-4", "topic": "deadline", "title": "Vượt deadline", "input": "D = 90 · đã dùng 120 · R = 10", "answer": 0, "why": "Ngân sách đã cạn trước khi trừ dự phòng."},
+  {"id": "deadline-5", "topic": "deadline", "title": "Không cần dự phòng", "input": "D = 250 · đã dùng 75 · R = 0", "answer": 175, "why": "250 − 75 = 175."},
 ];
