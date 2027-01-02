@@ -1,5 +1,7 @@
 # Daily Forge
 
+[Bài tập nhanh](https://lochuynh22.github.io/daily-forge/drills.html) gồm 96 bài tính kết quả từ dữ kiện cụ thể. Mỗi chủ đề có tám tình huống, từ trường hợp thông thường đến các điểm biên. Sau khi nộp số nguyên, bạn có thể đối chiếu lời giải, luyện lại và lưu tiến độ cùng bản sao của lộ trình.
+
 [Học trên web](https://lochuynh22.github.io/daily-forge/)
 
 Lộ trình tiếng Việt gồm 42 buổi trong 6 tuần. Mỗi chu kỳ ba buổi đi lần lượt qua thuật toán, Java backend và full-stack. Bạn có thể lọc một chủ đề để học liên tục 14 buổi.

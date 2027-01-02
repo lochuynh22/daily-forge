@@ -31,6 +31,15 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const field = id => page.locator('#' + id);
+  await page.goto(base + '/drills.html#dedup-8');
+  await field('guess').fill('0');
+  await page.locator('#grade button').click();
+  assert.match(await field('result').innerText(), /Kết quả đúng là -5/);
+  await field('guess').fill('-5');
+  await page.locator('#grade button').click();
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('score').textContent === '1 / 96');
+  await checkAccessibility(page);
   await page.goto(base + '/');
   await field('title').waitFor();
   await page.goto(base + '/#java-11');
@@ -194,7 +203,7 @@ try {
 
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/', '/quiz.html', '/data.html']) {
+    for (const path of ['/', '/quiz.html', '/data.html', '/drills.html']) {
       await page.goto(base + path);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width + ' on ' + path);
     }
