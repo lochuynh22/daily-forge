@@ -74,4 +74,5 @@ export const drills = [
   {"id": "window-1", "topic": "window", "title": "Vừa đầy một cửa sổ", "input": "W = 10 · L = 2 · t = 1, 9", "answer": 0, "why": "Hai yêu cầu nằm trong hạn mức 2."},
   {"id": "window-2", "topic": "window", "title": "Quá một yêu cầu", "input": "W = 10 · L = 2 · t = 0, 1, 2", "answer": 1, "why": "Yêu cầu thứ ba vượt hạn mức."},
   {"id": "window-3", "topic": "window", "title": "Đúng ranh giới", "input": "W = 10 · L = 1 · t = 9, 10", "answer": 0, "why": "Hai thời điểm thuộc hai cửa sổ khác nhau."},
+  {"id": "window-4", "topic": "window", "title": "Cùng giây", "input": "W = 5 · L = 1 · t = 2, 2, 2", "answer": 2, "why": "Chỉ yêu cầu đầu tiên được nhận."},
 ];
