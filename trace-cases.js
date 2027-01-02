@@ -684,4 +684,5 @@ export const traceCases = [
   ["minmax", 0, 3, 0],
   ["minmax", 0, 4, 0],
   ["minmax", 0, 7, 0],
+  ["minmax", 1, 1, 1],
 ];
