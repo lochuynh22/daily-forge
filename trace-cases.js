@@ -805,4 +805,5 @@ export const traceCases = [
   ["conditional", 2147483647, 4, 3],
   ["conditional", 2147483647, 7, 1],
   ["abs", -2147483648, 1, 0],
+  ["abs", -2147483648, 2, 0],
 ];
