@@ -730,4 +730,5 @@ export const traceCases = [
   ["precedence", 7, 4, 23],
   ["precedence", 7, 7, 56],
   ["precedence", 2147483647, 1, -2147483648],
+  ["precedence", 2147483647, 2, -2147483645],
 ];
