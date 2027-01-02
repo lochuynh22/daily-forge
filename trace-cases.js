@@ -366,4 +366,5 @@ export const traceCases = [
   ["clear", -1, 31, 2147483647],
   ["clear", 0, 1, 0],
   ["clear", 0, 2, 0],
+  ["clear", 0, 5, 0],
 ];
