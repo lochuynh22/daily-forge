@@ -90,4 +90,5 @@ export const drills = [
   {"id": "latency-1", "topic": "latency", "title": "Hai nhánh lệch nhau", "input": "A = 10 · B = [20, 40] · C = 5", "answer": 55, "why": "10 + max(20,40) + 5 = 55."},
   {"id": "latency-2", "topic": "latency", "title": "Hai nhánh bằng nhau", "input": "A = 5 · B = [12, 12] · C = 3", "answer": 20, "why": "Hai nhánh chạy đồng thời nên chỉ đợi 12."},
   {"id": "latency-3", "topic": "latency", "title": "Ba nhánh có một nhánh chậm", "input": "A = 8 · B = [5, 80, 7] · C = 2", "answer": 90, "why": "Đường găng qua nhánh 80."},
+  {"id": "latency-4", "topic": "latency", "title": "Chỉ một nhánh", "input": "A = 4 · B = [9] · C = 6", "answer": 19, "why": "4 + 9 + 6 = 19."},
 ];
