@@ -168,4 +168,5 @@ export const traceCases = [
   ["ceil", 7, 2, 4],
   ["ceil", 7, 3, 3],
   ["ceil", 7, 4, 2],
+  ["ceil", 7, 7, 1],
 ];
