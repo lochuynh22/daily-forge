@@ -475,4 +475,5 @@ export const traceCases = [
   ["rotate", 0, 30, 0],
   ["rotate", 0, 31, 0],
   ["rotate", 1, 1, 2],
+  ["rotate", 1, 2, 4],
 ];
