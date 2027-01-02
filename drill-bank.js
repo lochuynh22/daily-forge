@@ -89,4 +89,5 @@ export const drills = [
   {"id": "quorum-8", "topic": "quorum", "title": "Thành công ở lượt cuối", "input": "Q = 4 · phản hồi 0, 2, 3, 4", "answer": 1, "why": "Chỉ lượt cuối chạm ngưỡng."},
   {"id": "latency-1", "topic": "latency", "title": "Hai nhánh lệch nhau", "input": "A = 10 · B = [20, 40] · C = 5", "answer": 55, "why": "10 + max(20,40) + 5 = 55."},
   {"id": "latency-2", "topic": "latency", "title": "Hai nhánh bằng nhau", "input": "A = 5 · B = [12, 12] · C = 3", "answer": 20, "why": "Hai nhánh chạy đồng thời nên chỉ đợi 12."},
+  {"id": "latency-3", "topic": "latency", "title": "Ba nhánh có một nhánh chậm", "input": "A = 8 · B = [5, 80, 7] · C = 2", "answer": 90, "why": "Đường găng qua nhánh 80."},
 ];
