@@ -2,7 +2,7 @@ import { createBackup, parseBackup, backupCounts } from './backup.js';
 import { cards } from './cards.js';
 import { storageKey } from './progress.js';
 
-const keys = [storageKey, 'daily-forge-quiz-v1', 'daily-forge-drills-v1'];
+const keys = [storageKey, 'daily-forge-quiz-v1', 'daily-forge-drills-v1', 'daily-forge-traces-v1'];
 const el = id => document.getElementById(id);
 const rawValues = () => keys.map(key => localStorage.getItem(key));
 const write = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
@@ -12,8 +12,8 @@ let undo;
 let selection = 0;
 
 function snapshot() {
-  const [progress, quiz, solved] = rawValues().map(value => JSON.parse(value));
-  return createBackup(progress, quiz, cards, solved || []);
+  const [progress, quiz, solved, traces] = rawValues().map(value => JSON.parse(value));
+  return createBackup(progress, quiz, cards, solved || [], traces || []);
 }
 
 function showCounts(id, data) {
@@ -22,6 +22,10 @@ function showCounts(id, data) {
   if (data.solved) {
     labels.solved = 'Bài nhanh đã làm đúng';
     counts.solved = data.solved.length;
+  }
+  if (data.traces) {
+    labels.traces = 'Ca Java đã làm đúng';
+    counts.traces = data.traces.length;
   }
   el(id).replaceChildren(...Object.entries(labels).flatMap(([key, label]) => {
     const dt = document.createElement('dt');
@@ -98,7 +102,8 @@ el('restore').onclick = () => {
   if (!preview) return;
   try {
     const after = [JSON.stringify(preview.progress), JSON.stringify(preview.quiz),
-      preview.solved ? JSON.stringify(preview.solved) : localStorage.getItem(keys[2])];
+      preview.solved ? JSON.stringify(preview.solved) : localStorage.getItem(keys[2]),
+      preview.traces ? JSON.stringify(preview.traces) : localStorage.getItem(keys[3])];
     undo = { before:replace(after), after };
     clearPreview();
     el('undo').hidden = false;

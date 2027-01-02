@@ -1,0 +1,4 @@
+#trace pre { background:#142a24; color:#def4d5; border-radius:8px; border-left:4px solid #a5ce72; padding:clamp(12px,2vw,22px); white-space:pre-wrap; overflow-wrap:anywhere; font:500 clamp(.86rem,1.4vw,1.12rem)/1.8 ui-monospace,monospace }
+#feedback:not(:empty) { padding:12px 16px; margin-top:14px; border-radius:8px; background:var(--tint) }
+.selector label:not(:first-child) { margin-top:12px }
+#shuffle { margin-top:10px }
