@@ -46,4 +46,5 @@ export const drills = [
   {"id": "retry-5", "topic": "retry", "title": "Không cấp lượt thử lại", "input": "M = 1 · T, OK", "answer": 1, "why": "Lượt đầu đã dùng hết giới hạn."},
   {"id": "retry-6", "topic": "retry", "title": "Đổi từ lỗi tạm sang lỗi vĩnh viễn", "input": "M = 5 · T, T, V, OK, OK", "answer": 3, "why": "Dừng tại V ở lần thứ ba."},
   {"id": "retry-7", "topic": "retry", "title": "Thành công ngay sát giới hạn", "input": "M = 4 · T, T, T, OK", "answer": 4, "why": "OK xuất hiện ở lần cuối được phép."},
+  {"id": "retry-8", "topic": "retry", "title": "Vĩnh viễn sau một lần thử lại", "input": "M = 3 · T, V, T", "answer": 2, "why": "Lần thứ hai gặp V nên không gọi lần ba."},
 ];
