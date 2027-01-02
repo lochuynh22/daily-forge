@@ -48,4 +48,5 @@ export const drills = [
   {"id": "retry-7", "topic": "retry", "title": "Thành công ngay sát giới hạn", "input": "M = 4 · T, T, T, OK", "answer": 4, "why": "OK xuất hiện ở lần cuối được phép."},
   {"id": "retry-8", "topic": "retry", "title": "Vĩnh viễn sau một lần thử lại", "input": "M = 3 · T, V, T", "answer": 2, "why": "Lần thứ hai gặp V nên không gọi lần ba."},
   {"id": "cache-1", "topic": "cache", "title": "Đọc đầu tiên", "input": "TTL 10 · t = 0", "answer": 1, "why": "Cache rỗng nên phải đọc DB."},
+  {"id": "cache-2", "topic": "cache", "title": "Trước hạn một nhịp", "input": "TTL 10 · t = 0, 9", "answer": 1, "why": "Lần đầu đặt hạn 10, lần 9 còn hiệu lực."},
 ];
