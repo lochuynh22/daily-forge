@@ -263,4 +263,5 @@ export const traceCases = [
   ["left", 0, 2, 0],
   ["left", 0, 5, 0],
   ["left", 0, 30, 0],
+  ["left", 0, 31, 0],
 ];
