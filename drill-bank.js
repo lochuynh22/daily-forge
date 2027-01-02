@@ -18,4 +18,5 @@ export const drills = [
   {"id": "batch-1", "topic": "batch", "title": "Danh sách rỗng", "input": "N = 0 · B = 10", "answer": 0, "why": "Không có bản ghi để gửi."},
   {"id": "batch-2", "topic": "batch", "title": "Một bản ghi", "input": "N = 1 · B = 50", "answer": 1, "why": "Một lô chưa đầy vẫn phải gửi."},
   {"id": "batch-3", "topic": "batch", "title": "Một lô vừa đủ", "input": "N = 20 · B = 20", "answer": 1, "why": "Toàn bộ 20 bản ghi nằm trong một lô."},
+  {"id": "batch-4", "topic": "batch", "title": "Dư đúng một bản ghi", "input": "N = 21 · B = 20", "answer": 2, "why": "Một lô 20 và một lô 1."},
 ];
