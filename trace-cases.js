@@ -378,4 +378,5 @@ export const traceCases = [
   ["clear", 85, 2, 81],
   ["clear", 85, 5, 85],
   ["clear", 85, 30, 85],
+  ["clear", 85, 31, 85],
 ];
