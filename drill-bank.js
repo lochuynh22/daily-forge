@@ -71,4 +71,5 @@ export const drills = [
   {"id": "version-6", "topic": "version", "title": "Ghi lặp sau thành công", "input": "V = 0 · kỳ vọng 0, 0, 0", "answer": 1, "why": "Chỉ lần đầu khớp version 0."},
   {"id": "version-7", "topic": "version", "title": "Phiên bản đến sai thứ tự", "input": "V = 1 · kỳ vọng 2, 1, 2", "answer": 2, "why": "Từ chối 2 ban đầu, rồi nhận 1 và 2."},
   {"id": "version-8", "topic": "version", "title": "Version đứng yên qua nhiều lỗi", "input": "V = 8 · kỳ vọng 6, 7, 8, 8, 9", "answer": 2, "why": "Chỉ lượt mang 8 đầu tiên và lượt 9 thành công."},
+  {"id": "window-1", "topic": "window", "title": "Vừa đầy một cửa sổ", "input": "W = 10 · L = 2 · t = 1, 9", "answer": 0, "why": "Hai yêu cầu nằm trong hạn mức 2."},
 ];
