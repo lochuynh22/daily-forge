@@ -42,4 +42,5 @@ export const drills = [
   {"id": "retry-1", "topic": "retry", "title": "Thành công ngay", "input": "M = 4 · OK, T, T, T", "answer": 1, "why": "Dừng ngay sau OK đầu tiên."},
   {"id": "retry-2", "topic": "retry", "title": "Lỗi vĩnh viễn ngay", "input": "M = 4 · V, OK, OK, OK", "answer": 1, "why": "V không được thử lại."},
   {"id": "retry-3", "topic": "retry", "title": "Hồi phục lần hai", "input": "M = 3 · T, OK, T", "answer": 2, "why": "Lỗi tạm thời mở lượt gọi thứ hai, rồi dừng."},
+  {"id": "retry-4", "topic": "retry", "title": "Cạn toàn bộ lượt", "input": "M = 3 · T, T, T, OK", "answer": 3, "why": "Không có lượt thứ tư dù kết quả giả định là OK."},
 ];
