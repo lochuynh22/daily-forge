@@ -93,4 +93,5 @@ export const drills = [
   {"id": "latency-4", "topic": "latency", "title": "Chỉ một nhánh", "input": "A = 4 · B = [9] · C = 6", "answer": 19, "why": "4 + 9 + 6 = 19."},
   {"id": "latency-5", "topic": "latency", "title": "Bước chuẩn bị bằng không", "input": "A = 0 · B = [30, 15] · C = 4", "answer": 34, "why": "Bắt đầu song song ngay, sau 30 mới chạy 4."},
   {"id": "latency-6", "topic": "latency", "title": "Không có bước kết thúc", "input": "A = 7 · B = [3, 11] · C = 0", "answer": 18, "why": "7 + 11 = 18."},
+  {"id": "latency-7", "topic": "latency", "title": "Nhánh trả về ngay", "input": "A = 2 · B = [0, 6, 0] · C = 2", "answer": 10, "why": "Nhánh 6 quyết định thời gian chờ."},
 ];
