@@ -17,4 +17,5 @@ export const traceCases = [
   ["division", 0, 1, 0],
   ["division", 0, 2, 0],
   ["division", 0, 3, 0],
+  ["division", 0, 4, 0],
 ];
