@@ -50,4 +50,5 @@ export const drills = [
   {"id": "cache-1", "topic": "cache", "title": "Đọc đầu tiên", "input": "TTL 10 · t = 0", "answer": 1, "why": "Cache rỗng nên phải đọc DB."},
   {"id": "cache-2", "topic": "cache", "title": "Trước hạn một nhịp", "input": "TTL 10 · t = 0, 9", "answer": 1, "why": "Lần đầu đặt hạn 10, lần 9 còn hiệu lực."},
   {"id": "cache-3", "topic": "cache", "title": "Đúng thời điểm hết hạn", "input": "TTL 10 · t = 0, 10", "answer": 2, "why": "Tại 10, điều kiện t ≥ hạn đúng."},
+  {"id": "cache-4", "topic": "cache", "title": "Trúng liên tiếp không gia hạn", "input": "TTL 5 · t = 0, 3, 4, 5", "answer": 2, "why": "Dù đọc ở 3 và 4, giá trị vẫn hết hạn ở 5."},
 ];
