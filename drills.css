@@ -1,0 +1,9 @@
+.selector { padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:12px }
+#numbers { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:15px 0 }
+#numbers button { min-height:44px; padding:6px; color:var(--ink); background:var(--surface); border:1px solid var(--line); font-variant-numeric:tabular-nums }
+#numbers button[aria-current="step"] { border:2px solid var(--green); background:var(--selected) }
+#grade { margin-top:22px }
+#guess { padding:10px; width:8rem; max-width:100%; font:inherit; background:var(--field); color:var(--ink); border:1px solid var(--field-line); border-radius:6px; margin:0 6px 6px 0 }
+#result:not(:empty) { margin-top:12px; background:var(--tint); padding:12px 16px; border-radius:6px }
+#input { font:600 1.15rem/1.6 ui-monospace,monospace }
+@media (max-width:740px) { #numbers { grid-template-columns:repeat(8,1fr); gap:3px } #numbers button { font-size:.85rem } }

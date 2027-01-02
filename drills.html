@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bài tập nhanh · Daily Forge</title>
+  <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./quiz.css"><link rel="stylesheet" href="./drills.css">
+</head>
+<body>
+<a class="skip-link" href="#problem">Đến bài tập</a>
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> Daily Forge</a>
+<nav class="site-nav" aria-label="Điều hướng chính"><a href="./">Lộ trình</a><a href="./quiz.html">Quiz phỏng vấn</a><a href="./drills.html" aria-current="page">Bài tập nhanh</a></nav></header>
+<main>
+  <section class="intro"><div><h1>Bài tập nhanh<span>.</span></h1><p>Đọc dữ kiện, tính kết quả và kiểm tra cách hệ thống xử lý ở biên.</p></div>
+    <div class="stat"><strong id="score">0 / 96</strong><span>bài đã trả lời đúng</span><progress id="meter" max="96" value="0" aria-label="Tiến độ bài tập nhanh"></progress></div>
+  </section>
+  <div class="layout">
+    <aside class="selector"><h2>Chọn bài</h2><label for="topic">Chủ đề</label><select id="topic"></select>
+      <div id="numbers" role="group" aria-label="Bài trong chủ đề"></div>
+      <button id="resume" class="secondary">Đến bài chưa làm đúng →</button>
+    </aside>
+    <article id="problem" tabindex="-1">
+      <p class="meta" id="location"></p><h2 id="title"></h2><p id="rule"></p>
+      <section class="exercise"><h3>Dữ kiện</h3><p id="input"></p></section>
+      <form id="grade"><label for="guess">Kết quả của bạn (số nguyên)</label>
+        <input id="guess" type="text" autocomplete="off" required aria-describedby="result">
+        <button>Kiểm tra</button></form>
+      <div id="result" role="status"></div>
+      <div class="actions"><button id="next" class="secondary">Bài tiếp theo →</button></div>
+    </article>
+  </div>
+</main>
+<footer class="study-footer"><a href="./data.html">Sao lưu và khôi phục tiến độ</a></footer>
+<script type="module" src="./drills.js"></script>
+</body></html>
