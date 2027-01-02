@@ -9,4 +9,5 @@ export const drills = [
   {"id": "stock-8", "topic": "stock", "title": "Cạnh tranh sản phẩm cuối", "input": "Tồn 1 · mua 1, 1", "answer": 0, "why": "Đơn đầu lấy sản phẩm duy nhất."},
   {"id": "pool-1", "topic": "pool", "title": "Một chỗ trống", "input": "Pool 1 · +", "answer": 0, "why": "Lượt đầu lấy được kết nối."},
   {"id": "pool-2", "topic": "pool", "title": "Hai lượt tranh một chỗ", "input": "Pool 1 · + +", "answer": 1, "why": "Chỉ lượt thứ hai thất bại."},
+  {"id": "pool-3", "topic": "pool", "title": "Tái sử dụng sau khi trả", "input": "Pool 1 · + − +", "answer": 0, "why": "Kết nối đã được trả trước lần lấy sau."},
 ];
