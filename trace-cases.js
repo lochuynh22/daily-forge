@@ -817,4 +817,5 @@ export const traceCases = [
   ["abs", -1, 1, 0],
   ["abs", -1, 2, 1],
   ["abs", -1, 3, 1],
+  ["abs", -1, 4, 1],
 ];
