@@ -33,4 +33,5 @@ export const drills = [
   {"id": "page-8", "topic": "page", "title": "Kích thước trang bằng một", "input": "N = 8 · S = 1 · P = 8", "answer": 1, "why": "Trang cuối chứa dòng thứ 8."},
   {"id": "deadline-1", "topic": "deadline", "title": "Chưa chạy bước nào", "input": "D = 200 · đã dùng 0 · R = 20", "answer": 180, "why": "200 − 0 − 20 = 180."},
   {"id": "deadline-2", "topic": "deadline", "title": "Qua hai dịch vụ", "input": "D = 300 · đã dùng 70 + 80 · R = 30", "answer": 120, "why": "300 − 150 − 30 = 120."},
+  {"id": "deadline-3", "topic": "deadline", "title": "Vừa chạm dự phòng", "input": "D = 100 · đã dùng 85 · R = 15", "answer": 0, "why": "15 mili giây còn lại phải dành hết để trả kết quả."},
 ];
