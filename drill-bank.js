@@ -41,4 +41,5 @@ export const drills = [
   {"id": "deadline-8", "topic": "deadline", "title": "Dự phòng lớn hơn ngân sách", "input": "D = 30 · đã dùng 0 · R = 50", "answer": 0, "why": "Không thể cấp thời gian cho bước tiếp theo."},
   {"id": "retry-1", "topic": "retry", "title": "Thành công ngay", "input": "M = 4 · OK, T, T, T", "answer": 1, "why": "Dừng ngay sau OK đầu tiên."},
   {"id": "retry-2", "topic": "retry", "title": "Lỗi vĩnh viễn ngay", "input": "M = 4 · V, OK, OK, OK", "answer": 1, "why": "V không được thử lại."},
+  {"id": "retry-3", "topic": "retry", "title": "Hồi phục lần hai", "input": "M = 3 · T, OK, T", "answer": 2, "why": "Lỗi tạm thời mở lượt gọi thứ hai, rồi dừng."},
 ];
