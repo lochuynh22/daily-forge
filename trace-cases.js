@@ -658,4 +658,5 @@ export const traceCases = [
   ["unsigned-compare", 7, 2, 1],
   ["unsigned-compare", 7, 3, 1],
   ["unsigned-compare", 7, 4, 1],
+  ["unsigned-compare", 7, 7, 0],
 ];
