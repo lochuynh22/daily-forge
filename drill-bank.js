@@ -20,4 +20,5 @@ export const drills = [
   {"id": "batch-3", "topic": "batch", "title": "Một lô vừa đủ", "input": "N = 20 · B = 20", "answer": 1, "why": "Toàn bộ 20 bản ghi nằm trong một lô."},
   {"id": "batch-4", "topic": "batch", "title": "Dư đúng một bản ghi", "input": "N = 21 · B = 20", "answer": 2, "why": "Một lô 20 và một lô 1."},
   {"id": "batch-5", "topic": "batch", "title": "Nhiều lô đầy", "input": "N = 120 · B = 30", "answer": 4, "why": "120 chia hết cho 30."},
+  {"id": "batch-6", "topic": "batch", "title": "Lô cuối gần đầy", "input": "N = 59 · B = 20", "answer": 3, "why": "Hai lô 20 và một lô 19."},
 ];
