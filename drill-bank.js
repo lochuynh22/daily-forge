@@ -82,4 +82,5 @@ export const drills = [
   {"id": "quorum-1", "topic": "quorum", "title": "Vừa đủ số xác nhận", "input": "Q = 2 · phản hồi 2", "answer": 1, "why": "Hai phản hồi đạt ngưỡng 2."},
   {"id": "quorum-2", "topic": "quorum", "title": "Thiếu một replica", "input": "Q = 3 · phản hồi 2", "answer": 0, "why": "Hai phản hồi chưa đủ 3."},
   {"id": "quorum-3", "topic": "quorum", "title": "Một replica là đủ", "input": "Q = 1 · phản hồi 0, 1, 2", "answer": 2, "why": "Hai lượt sau có ít nhất một phản hồi."},
+  {"id": "quorum-4", "topic": "quorum", "title": "Mọi replica đều phản hồi", "input": "Q = 3 · phản hồi 3, 3, 3", "answer": 3, "why": "Cả ba lượt đạt ngưỡng."},
 ];
