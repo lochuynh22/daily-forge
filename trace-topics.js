@@ -1,0 +1,28 @@
+// Each expression is displayed in the exercise and compiled by the JDK verifier.
+export const traceTopics = {
+  'division': {"title":"Chia số nguyên","expression":"a / b","rule":"Phép chia hai int bỏ phần thập phân theo hướng về 0."},
+  'remainder': {"title":"Phần dư có dấu","expression":"a % b","rule":"Phần dư bằng a − (a / b) × b, với phép chia nguyên của Java."},
+  'floor': {"title":"Chia làm tròn xuống","expression":"Math.floorDiv(a, b)","rule":"Lấy số nguyên lớn nhất không vượt quá thương thực."},
+  'mod': {"title":"Modulo với mẫu dương","expression":"Math.floorMod(a, b)","rule":"Với b dương, kết quả nằm trong khoảng từ 0 đến b − 1."},
+  'ceil': {"title":"Chia làm tròn lên","expression":"Math.ceilDiv(a, b)","rule":"Lấy số nguyên nhỏ nhất không bé hơn thương thực."},
+  'shift': {"title":"Dịch phải giữ dấu","expression":"a >> b","rule":"Dịch sang phải b bit và lấp các bit cao bằng bit dấu."},
+  'unsigned': {"title":"Dịch phải điền 0","expression":"a >>> b","rule":"Dịch b bit trên mẫu 32 bit, lấp bên trái bằng 0."},
+  'left': {"title":"Dịch trái 32 bit","expression":"a << b","rule":"Dịch sang trái b vị trí. Các bit vượt ra ngoài int bị bỏ."},
+  'mask': {"title":"Kiểm tra bit được chọn","expression":"(a >>> b) & 1","rule":"Sau khi dịch, bit ở vị trí b trở thành bit thấp nhất."},
+  'set': {"title":"Bật một bit","expression":"a | (1 << b)","rule":"Mặt nạ có đúng bit b bằng 1. Phép OR giữ các bit khác."},
+  'clear': {"title":"Xóa một bit","expression":"a & ~(1 << b)","rule":"Mặt nạ đảo có bit b bằng 0 và các bit khác bằng 1."},
+  'flip': {"title":"Đảo một bit","expression":"a ^ (1 << b)","rule":"XOR với mặt nạ một bit chỉ đảo bit ở vị trí b."},
+  'pop': {"title":"Đếm bit khác nhau","expression":"Integer.bitCount(a ^ b)","rule":"XOR đánh dấu vị trí hai toán hạng khác nhau. bitCount đếm các vị trí đó trên 32 bit."},
+  'rotate': {"title":"Xoay trái","expression":"Integer.rotateLeft(a, b)","rule":"Các bit ra khỏi đầu trái quay về bên phải của mẫu 32 bit."},
+  'byte': {"title":"Ép kiểu byte","expression":"(byte) (a + b)","rule":"Giữ 8 bit thấp của tổng rồi diễn giải dưới dạng byte có dấu từ −128 đến 127."},
+  'short': {"title":"Ép kiểu short","expression":"(short) (a * b)","rule":"Giữ 16 bit thấp của tích rồi diễn giải dưới dạng short có dấu."},
+  'round': {"title":"Làm tròn số thực","expression":"(int) Math.round((double) a / b)","rule":"Ép kiểu trước phép chia tạo thương thực. Math.round chọn số nguyên gần nhất, khi ở giữa thì chọn phía dương."},
+  'sign': {"title":"So sánh mà không trừ","expression":"Integer.compare(a, b)","rule":"So sánh có dấu cho −1, 0 hoặc 1 khi a lần lượt nhỏ hơn, bằng hoặc lớn hơn b."},
+  'unsigned-compare': {"title":"So sánh không dấu","expression":"Integer.compareUnsigned(a, b)","rule":"Các mẫu int âm được đọc như số không dấu từ 2³¹ trở lên."},
+  'minmax': {"title":"Chặn giá trị","expression":"Math.max(-b, Math.min(b, a))","rule":"Chặn a vào khoảng đóng [−b, b]."},
+  'precedence': {"title":"Nhân trước cộng","expression":"a + b * b","rule":"Nhân b với b trước khi cộng a; các phép toán đều thực hiện trên int."},
+  'grouping': {"title":"Dấu ngoặc và tràn số","expression":"(a + b) * b","rule":"Java cộng trước theo dấu ngoặc rồi nhân, giữ 32 bit thấp ở mỗi phép tính."},
+  'conditional': {"title":"Nhánh của toán tử ba ngôi","expression":"a < 0 ? -b : a % b","rule":"Nếu a âm thì trả −b; nếu không thì tính phần dư a % b."},
+  'abs': {"title":"Giá trị tuyệt đối của int","expression":"Math.abs(a) % b","rule":"Math.abs(Integer.MIN_VALUE) vẫn âm vì độ lớn vượt miền int. Sau đó Java tính phần dư."},
+  'average': {"title":"Trung bình qua long","expression":"(int) (((long) a + b) / 2)","rule":"Đổi a sang long trước khi cộng để tránh tràn int. Phép chia nguyên cho 2 bỏ phần lẻ về phía 0."}
+};
