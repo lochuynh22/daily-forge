@@ -52,4 +52,5 @@ export const drills = [
   {"id": "cache-3", "topic": "cache", "title": "Đúng thời điểm hết hạn", "input": "TTL 10 · t = 0, 10", "answer": 2, "why": "Tại 10, điều kiện t ≥ hạn đúng."},
   {"id": "cache-4", "topic": "cache", "title": "Trúng liên tiếp không gia hạn", "input": "TTL 5 · t = 0, 3, 4, 5", "answer": 2, "why": "Dù đọc ở 3 và 4, giá trị vẫn hết hạn ở 5."},
   {"id": "cache-5", "topic": "cache", "title": "TTL bằng không", "input": "TTL 0 · t = 1, 1, 2", "answer": 3, "why": "Mỗi lần đọc lại gặp t ≥ hạn."},
+  {"id": "cache-6", "topic": "cache", "title": "Hai yêu cầu cùng thời điểm", "input": "TTL 3 · t = 2, 2, 2", "answer": 1, "why": "Xử lý tuần tự, lần đầu đặt hạn 5."},
 ];
