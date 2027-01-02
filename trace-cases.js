@@ -666,4 +666,5 @@ export const traceCases = [
   ["unsigned-compare", 2147483647, 7, 1],
   ["minmax", -2147483648, 1, -1],
   ["minmax", -2147483648, 2, -2],
+  ["minmax", -2147483648, 3, -3],
 ];
