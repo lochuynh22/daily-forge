@@ -17,4 +17,5 @@ export const drills = [
   {"id": "pool-8", "topic": "pool", "title": "Trả toàn bộ rồi lấy lại", "input": "Pool 2 · + + − − + + +", "answer": 1, "why": "Sau khi trả hết, chỉ lượt thứ ba của đợt sau thất bại."},
   {"id": "batch-1", "topic": "batch", "title": "Danh sách rỗng", "input": "N = 0 · B = 10", "answer": 0, "why": "Không có bản ghi để gửi."},
   {"id": "batch-2", "topic": "batch", "title": "Một bản ghi", "input": "N = 1 · B = 50", "answer": 1, "why": "Một lô chưa đầy vẫn phải gửi."},
+  {"id": "batch-3", "topic": "batch", "title": "Một lô vừa đủ", "input": "N = 20 · B = 20", "answer": 1, "why": "Toàn bộ 20 bản ghi nằm trong một lô."},
 ];
