@@ -10,4 +10,5 @@ export const drills = [
   {"id": "pool-1", "topic": "pool", "title": "Một chỗ trống", "input": "Pool 1 · +", "answer": 0, "why": "Lượt đầu lấy được kết nối."},
   {"id": "pool-2", "topic": "pool", "title": "Hai lượt tranh một chỗ", "input": "Pool 1 · + +", "answer": 1, "why": "Chỉ lượt thứ hai thất bại."},
   {"id": "pool-3", "topic": "pool", "title": "Tái sử dụng sau khi trả", "input": "Pool 1 · + − +", "answer": 0, "why": "Kết nối đã được trả trước lần lấy sau."},
+  {"id": "pool-4", "topic": "pool", "title": "Lấp đầy đúng sức chứa", "input": "Pool 3 · + + +", "answer": 0, "why": "Ba kết nối đáp ứng đúng ba lượt."},
 ];
