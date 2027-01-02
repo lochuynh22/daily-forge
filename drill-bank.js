@@ -54,4 +54,5 @@ export const drills = [
   {"id": "cache-5", "topic": "cache", "title": "TTL bằng không", "input": "TTL 0 · t = 1, 1, 2", "answer": 3, "why": "Mỗi lần đọc lại gặp t ≥ hạn."},
   {"id": "cache-6", "topic": "cache", "title": "Hai yêu cầu cùng thời điểm", "input": "TTL 3 · t = 2, 2, 2", "answer": 1, "why": "Xử lý tuần tự, lần đầu đặt hạn 5."},
   {"id": "cache-7", "topic": "cache", "title": "Hai chu kỳ hết hạn", "input": "TTL 4 · t = 1, 5, 8, 9", "answer": 3, "why": "Trượt ở 1, 5 và 9. Lần 8 trúng."},
+  {"id": "cache-8", "topic": "cache", "title": "Đọc thưa", "input": "TTL 2 · t = 0, 10, 20, 21", "answer": 3, "why": "Các lần 0, 10 và 20 trượt. Lần 21 còn hiệu lực."},
 ];
