@@ -80,4 +80,5 @@ export const traceCases = [
   ["floor", -7, 4, -2],
   ["floor", -7, 7, -1],
   ["floor", -1, 1, -1],
+  ["floor", -1, 2, -1],
 ];
